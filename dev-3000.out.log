@@ -1,0 +1,28 @@
+
+> next-app-template@0.0.1 dev
+> next dev --turbopack --port 3000
+
+[32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNext.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+⚠ Console Ninja Turbopack support is a PRO feature, [33mcurrently available to community users while in preview[0m
+⚠ Console Ninja Turbopack support is a PRO feature, [33mcurrently available to community users while in preview[0m
+   ▲ Next.js 15.0.4 (Turbopack)
+   - Local:        http://localhost:3000
+   - Environments: .env
+
+ ✓ Starting...
+Creating turbopack project { dir: 'D:\\portfolio\\portfolio-main', testMode: true }
+ ✓ Ready in 6.2s
+ ○ Compiling /projects ...
+ GET /blogs 200 in 9582ms
+ ✓ Compiled /projects in 9.7s
+ GET /projects 200 in 10788ms
+ GET / 200 in 11603ms
+ GET / 200 in 142ms
+ GET / 200 in 818ms
+ GET / 200 in 3688ms
+ ✓ Compiled /_not-found/page in 345ms
+ GET /habitee-notification-sw.js 404 in 441ms
+ GET /projects 200 in 652ms
+ GET /habitee-notification-sw.js 404 in 114ms
+ GET / 200 in 166ms
+ GET /habitee-notification-sw.js 404 in 137ms

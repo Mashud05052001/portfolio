@@ -56,35 +56,50 @@ const NavLink = ({ children, href, className, onClick }: TProps) => {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname !== "/") return;
+
     const handleScroll = () => {
-      const sections = document.querySelectorAll("section");
-      let current: string | null = null;
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        if (window.pageYOffset <= sectionTop) {
-          current = section.getAttribute("id");
+      const sectionIds = [
+        "home",
+        "about-me",
+        "education",
+        "skills",
+        "projects",
+        "blogs",
+        "contact-me",
+      ];
+      let current = "home";
+
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+
+        if (section && window.scrollY >= section.offsetTop - 140) {
+          current = id;
         }
       });
+
       setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [pathname]);
 
+  const targetSection = href.includes("#") ? href.split("#")[1] : null;
   const isActive =
-    (href.startsWith("#") && href.slice(1) === activeSection) ||
+    (pathname === "/" && targetSection === activeSection) ||
     (href === "/" && pathname === href);
 
   return (
     <Link
-      className={`font-semibold ${
+      className={`font-semibold transition-colors duration-200 ${
         isActive
-          ? "active text-common-600 dark:text-common-500 "
-          : "text-black dark:text-white"
+          ? "active text-blue-700 dark:text-blue-200 "
+          : "text-slate-700 dark:text-slate-200"
       } ${className}`}
       href={href}
       onClick={onClick}

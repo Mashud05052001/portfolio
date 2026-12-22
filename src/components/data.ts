@@ -75,7 +75,7 @@ export const skills: Partial<TSkillData>[] = [
   {
     _id: "8",
     image:
-      "https://static-00.iconduck.com/assets.00/prisma-icon-423x512-isxs6996.png",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
     name: "Prisma",
     order: 8,
   },
@@ -101,7 +101,7 @@ export const skills: Partial<TSkillData>[] = [
   {
     _id: "12",
     image:
-      "https://static-00.iconduck.com/assets.00/ant-design-icon-2048x2046-dl3neb73.png",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/antdesign/antdesign-original.svg",
     name: "Ant Design",
     order: 12,
   },

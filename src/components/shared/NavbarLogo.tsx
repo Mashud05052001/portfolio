@@ -27,7 +27,7 @@ export default function NavbarLogo() {
           alt="Logo"
           width={100}
           height={100}
-          className="w-14 h-14 rounded-full "
+          className="h-12 w-12 rounded-full border border-slate-200 bg-white object-contain p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900"
         />
       </NavLink>
     </NavbarBrand>

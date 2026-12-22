@@ -113,6 +113,7 @@ export default function PInput({
         }
         min={type === "number" ? min : undefined}
         max={type === "number" && max ? max : undefined}
+        className={className}
       />
     );
   };

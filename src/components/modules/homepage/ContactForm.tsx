@@ -11,18 +11,24 @@ import { BiMailSend } from "react-icons/bi";
 import { toast } from "sonner";
 import { useState } from "react";
 import PButton from "../../form/PButton";
+import { siteConfig } from "@/src/config/site";
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
-  // const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-  const onSubmit: SubmitHandler<FieldValues> = async () => {
+  const onSubmit: SubmitHandler<FieldValues> = (data) => {
     setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    toast.success("Email send successfully");
+
+    const subject = encodeURIComponent(`Portfolio message from ${data.name}`);
+    const body = encodeURIComponent(
+      `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
+    );
+
+    window.location.href = `mailto:${siteConfig.links.email}?subject=${subject}&body=${body}`;
+    toast.success("Opening your email app");
     setLoading(false);
   };
   return (
-    <div className="max-w-2xl mx-auto mt-10 border py-8 px-8 rounded-lg shadow-md dark:border-gray-700">
+    <div className="surface-card mx-auto mt-10 max-w-2xl px-5 py-7 sm:px-8">
       <MotionElement
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -30,7 +36,9 @@ export default function ContactForm() {
         viewport={{ once: true }}
         className="text-center"
       >
-        <h1 className="text-left text-xl mb-3 font-semibold">Send Me Email</h1>
+        <h1 className="mb-5 text-left text-xl font-semibold text-slate-900 dark:text-white">
+          Send Me Email
+        </h1>
         <PForm
           onSubmit={onSubmit}
           resolver={zodResolver(contactMeEmailSchema)}
@@ -41,26 +49,30 @@ export default function ContactForm() {
             label="Name"
             type="text"
             size="lg"
-            className="text-gray-800 dark:text-white dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400"
+            variant="bordered"
+            className="text-slate-800 dark:text-white"
           />
           <PInput
             name="email"
             label="Email"
             type="email"
             size="lg"
-            className="text-gray-800  dark:border-gray-700 dark:placeholder-gray-400"
+            variant="bordered"
+            className="text-slate-800 dark:text-white"
           />
           <div className="sm:col-span-2">
             <PTextarea
               name="message"
               label="Enter Your Message"
               size="lg"
-              className="text-gray-800  dark:border-gray-700 dark:placeholder-gray-400"
+              variant="bordered"
+              rows={5}
+              className="text-slate-800 dark:text-white"
             />
           </div>
           <PButton
             isLoading={loading}
-            className="sm:col-span-2 bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 duration-100 w-fit px-10 mt-6 flex items-center gap-x-2"
+            className="mt-4 w-full bg-blue-600 py-2 text-white duration-100 hover:bg-blue-700 sm:col-span-2 sm:w-fit"
             buttonText={
               <>
                 <span>Send Email</span>

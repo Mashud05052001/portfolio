@@ -16,33 +16,33 @@ export const BlogCardForBlogsPage = ({ blog }: TProps) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className="rounded-lg overflow-hidden shadow-lg "
+      className="surface-card surface-card-hover overflow-hidden"
     >
-      <div className="border light:border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden p-2 flex">
-        <div className="w-1/3 h-60">
+      <div className="flex flex-col overflow-hidden p-2 md:flex-row">
+        <div className="h-56 w-full overflow-hidden rounded-md md:h-auto md:w-1/3">
           <Image
             src={blog?.image}
             alt={blog?.title}
             width={1000}
             height={1000}
-            className="w-full h-60 object-cover rounded-lg"
+            className="h-full w-full rounded-md object-cover"
           />
         </div>
-        <div className="p-6 flex-1 flex flex-col justify-around">
+        <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
           <div>
-            <h3 className="sm:text-xl font-medium light:text-gray-900 duration-100 mb-3">
+            <h3 className="mb-3 font-semibold text-slate-900 duration-100 dark:text-white sm:text-xl">
               {blog?.title}
             </h3>
-            <p className="text-sm sm:text-base light:text-gray-600 dark:text-gray-200 mb-4 line-clamp-1 md:line-clamp-2 lg:line-clamp-3">
+            <p className="mb-4 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300 sm:text-base">
               {blog?.overview}
             </p>
-            <p className="text-sm sm:text-base light:text-gray-600 dark:text-gray-200 mb-4 line-clamp-2 md:line-clamp-3">
-              <span className="dark:text-gray-300 mr-2">Category :</span>
+            <p className="mb-4 line-clamp-2 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+              <span className="mr-2 dark:text-slate-300">Category :</span>
               <strong>{blog?.category}</strong>
             </p>
           </div>
           <Link
-            className="flex items-center hover:underline"
+            className="flex items-center font-medium text-blue-700 hover:text-blue-900 dark:text-blue-200 dark:hover:text-blue-100"
             href={`/blogs/${blog?._id}`}
           >
             <span className="mr-2 text-sm sm:text-base">Read more</span>

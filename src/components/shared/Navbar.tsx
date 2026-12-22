@@ -25,7 +25,7 @@ export const Navbar = () => {
       isBordered
       isMenuOpen={isMenuOpen}
       onMenuOpenChange={setIsMenuOpen}
-      className="dark:bg-slate-800/80 dark:border-b-gray-900"
+      className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/80"
     >
       <div className="flex items-center w-full justify-between">
         <MotionDiv
@@ -63,7 +63,7 @@ export const Navbar = () => {
                 <NavbarItem>
                   <NavLink
                     href={item.href}
-                    className="px-1 py-1 text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400"
+                    className="rounded-md px-3 py-2 text-sm hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-400/10 dark:hover:text-blue-200"
                   >
                     {item.label}
                   </NavLink>
@@ -99,7 +99,7 @@ export const Navbar = () => {
             <NavLink
               key={item.href}
               href={item.href}
-              className="pl-4 py-2 rounded-md w-52 hover:bg-common-50 dark:hover:bg-gray-700 duration-150"
+              className="w-full rounded-md px-4 py-3 text-slate-700 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-200 dark:hover:bg-blue-400/10 dark:hover:text-blue-200"
               onClick={() => setIsMenuOpen(false)}
             >
               {item.label}

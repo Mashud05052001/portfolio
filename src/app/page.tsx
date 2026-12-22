@@ -13,9 +13,9 @@ import SkillSkeleton from "../components/shared/skeleton.tsx/SkillSkeleton";
 
 export default function Page() {
   return (
-    <div>
+    <div className="overflow-hidden">
       <Designation />
-      <AboutMe className="min-h-screen flex items-center" />
+      <AboutMe />
       <Suspense fallback={<EducationSkeleton />}>
         <Education className="" />
       </Suspense>
@@ -28,7 +28,7 @@ export default function Page() {
       <Suspense fallback={<HomeBlogSkeleton length={2} />}>
         <Blogs />
       </Suspense>
-      <Contact className="min-h-screen flex items-center" />
+      <Contact />
     </div>
   );
 }

@@ -4,28 +4,28 @@ import Link from "next/link";
 
 const Loading = () => {
   return (
-    <section className={`my-10`}>
-      <div className=" mx-auto px-4">
+    <section className="site-section">
+      <div className="section-container">
         <MotionElement
           as="h2"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-12"
         >
-          <div className="relative">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href={"/#blogs"}
-              className="light:text-blue-600  hover:underline absolute flex items-center gap-x-2 -top-0.5 px-3 py-2"
+              className="back-link w-fit"
             >
               <UndoDot size={30} />
               <p className="font-medium">Back to Portfolio</p>
             </Link>
-            <h1 className="text-4xl font-bold text-center">All Blogs</h1>
+            <h1 className="section-heading">All Blogs</h1>
           </div>
         </MotionElement>
-        <div className="grid grid-cols-1 gap-10">
+        <div className="grid grid-cols-1 gap-6">
           {Array.from({ length: 3 }).map((_, index) => (
             <MotionElement
               initial={{ opacity: 0, y: 20 }}
@@ -33,7 +33,7 @@ const Loading = () => {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
               key={index}
-              className="animate-pulse rounded-lg overflow-hidden shadow-lg dark:shadow-md dark:shadow-slate-700"
+              className="surface-card animate-pulse overflow-hidden"
             >
               {/* Image Skeleton */}
               <div className="h-48 bg-gray-300 dark:bg-gray-700" />

@@ -21,19 +21,19 @@ export default function AboutMe({ className }: { className?: string }) {
   ];
 
   return (
-    <div className={`${className} `} id="about-me">
-      <div className="container mx-auto px-4">
+    <section className={`site-section ${className} `} id="about-me">
+      <div className="section-container">
         <MotionElement
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="max-w-3xl mx-auto text-center mb-16"
+          className="mx-auto mb-14 max-w-3xl text-center"
         >
-          <h2 className="text-4xl font-bold mb-6 text-gray-800 dark:text-white">
+          <h2 className="section-heading mb-6">
             About Me
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-300">
+          <p className="section-copy">
             I’m Mashudur Rahman Mahi, a Full Stack Developer passionate about
             creating seamless, high-performance web applications. With attention
             to detail and a focus on scalable solutions, I deliver exceptional
@@ -45,7 +45,7 @@ export default function AboutMe({ className }: { className?: string }) {
           </p>
         </MotionElement>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mt-12">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill, index) => (
             <MotionElement
               key={index}
@@ -53,21 +53,21 @@ export default function AboutMe({ className }: { className?: string }) {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
               viewport={{ once: true }}
-              className="p-6 rounded-md hover:shadow-lg border transition-shadow duration-300 dark:border-gray-800 dark:bg-slate-800/80 dark:hover:bg-slate-800/60 cursor-pointer"
+              className="surface-card surface-card-hover h-full p-6 text-center"
             >
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto dark:bg-blue-700">
+              <div className="icon-bubble mx-auto mb-4">
                 {skill.icon}
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-center text-gray-800 dark:text-white">
+              <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
                 {skill.title}
               </h3>
-              <p className="text-gray-600 text-center dark:text-gray-400">
+              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
                 {skill.description}
               </p>
             </MotionElement>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

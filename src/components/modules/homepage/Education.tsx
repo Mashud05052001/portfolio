@@ -1,39 +1,40 @@
 import TimelineItem from "@/src/components/comps/TimeLineItem";
-import { TClassName, TEducation, TReturnWithMetaData } from "@/src/types";
+import { getCollection } from "@/src/lib/api";
+import { TClassName, TEducation } from "@/src/types";
 import MotionElement from "../../motionDiv/MotionElement";
-import envConfig from "@/src/config/envConfig";
 
 export default async function Education({ className }: TClassName) {
-  const response = await fetch(`${envConfig?.baseAPI}/education?sort=order`, {
-    next: { revalidate: 120 },
-  });
-  const allEducationData = (await response.json()) as TReturnWithMetaData<
-    TEducation[]
-  >;
+  const allEducation = await getCollection<TEducation>("education?sort=order");
 
   return (
-    <div className={`py-24 ${className} `} id="education">
-      <div className="container mx-auto px-4">
+    <section className={`site-section ${className} `} id="education">
+      <div className="section-container">
         <MotionElement
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="mb-14 text-center"
         >
-          <h2 className="text-4xl font-bold mb-4 text-gray-800 dark:text-white">
+          <h2 className="section-heading mb-4">
             Education
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto dark:text-gray-300">
+          <p className="section-copy mx-auto max-w-2xl">
             My academic journey and professional certifications
           </p>
         </MotionElement>
-        <div className="max-w-3xl mx-auto">
-          {allEducationData?.data?.data?.map((item, index) => (
-            <TimelineItem key={index} index={index} education={item} />
-          ))}
+        <div className="surface-card mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-8">
+          {allEducation.length ? (
+            allEducation.map((item, index) => (
+              <TimelineItem key={item._id} index={index} education={item} />
+            ))
+          ) : (
+            <p className="text-center text-gray-600 dark:text-gray-300">
+              Education details will be available soon.
+            </p>
+          )}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

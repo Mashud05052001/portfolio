@@ -9,7 +9,7 @@ export function ProjectCartSkeleton() {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className="animate-pulse rounded-lg overflow-hidden shadow-lg dark:shadow-md dark:shadow-slate-700"
+      className="surface-card animate-pulse overflow-hidden"
     >
       {/* Image Skeleton */}
       <div className="h-48 bg-gray-300 dark:bg-gray-700" />
@@ -51,26 +51,26 @@ export function ProjectCartSkeleton() {
 
 const HomeProjectSkeleton = ({ length = 3 }: { length?: number }) => {
   return (
-    <section className={`py-24`} id="projects">
-      <div className="container mx-auto px-4">
+    <section className="site-section" id="projects">
+      <div className="section-container">
         <MotionElement
           as="h2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-4xl font-bold text-center mb-16 text-gray-800 dark:text-white"
+          className="section-heading mb-14 text-center"
         >
           Featured Projects
         </MotionElement>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: length }).map((_, index) => (
             <ProjectCartSkeleton key={index} />
           ))}
         </div>
 
-        <div className="mt-16 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <Link href="/projects">
             <CommonButton buttonText="View All Projects" className="" />
           </Link>

@@ -44,7 +44,7 @@ export default function PButton({
       spinnerPlacement={spinnerPlacement}
       spinner={<ButtonLoadingIcon />}
       // className={`px-10 text-base ${className}`}
-      className={`px-10 text-base dark:bg-gray-700 dark:text-white ${className}`}
+      className={`px-10 text-base ${className}`}
       onClick={onClick}
     >
       {buttonText}

@@ -4,41 +4,41 @@ import Link from "next/link";
 
 const Loading = () => {
   return (
-    <section className={`my-10`}>
-      <div className=" mx-auto px-4">
+    <section className="site-section">
+      <div className="section-container">
         <MotionElement
           as="h2"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-12"
         >
-          <div className="relative">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href={"/#projects"}
-              className="light:text-blue-600  hover:underline absolute flex items-center gap-x-2 -top-0.5 px-3 py-2"
+              className="back-link w-fit"
             >
               <UndoDot size={30} />
               <p className="font-medium">Back to Portfolio</p>
             </Link>
-            <h1 className="text-4xl font-bold text-center">All Projects</h1>
+            <h1 className="section-heading">All Projects</h1>
           </div>
         </MotionElement>
 
-        <div className="grid grid-cols-1 gap-10">
+        <div className="grid grid-cols-1 gap-6">
           {Array.from({ length: 3 }).map((_, index) => (
             <MotionElement
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="animate-pulse rounded-lg overflow-hidden shadow-lg"
+              className="surface-card animate-pulse overflow-hidden"
               key={index}
             >
-              <div className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden p-2 flex">
+              <div className="flex flex-col overflow-hidden p-2 md:flex-row">
                 {/* Image Skeleton */}
-                <div className="w-1/3 h-60 bg-gray-300 dark:bg-gray-700 rounded-lg" />
+                <div className="h-56 w-full rounded-md bg-gray-300 dark:bg-gray-700 md:h-auto md:w-1/3" />
 
                 {/* Content Skeleton */}
                 <div className="p-6 flex-1 flex flex-col justify-around">

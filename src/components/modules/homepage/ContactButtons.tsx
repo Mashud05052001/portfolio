@@ -6,14 +6,16 @@ import { Github, Linkedin } from "lucide-react";
 
 export default function ContactButtons() {
   return (
-    <div className="flex justify-center items-center space-x-6">
+    <div className="flex items-center justify-center gap-4">
       <MotionElement
         as="button"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="p-3 bg-gray-800 text-white rounded-full shadow-lg hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600 transition-transform duration-300"
+        className="rounded-md bg-slate-900 p-3 text-white shadow-sm shadow-slate-300 transition duration-200 hover:bg-slate-700 dark:bg-slate-800 dark:shadow-black/20 dark:hover:bg-slate-700"
+        aria-label="Open GitHub profile"
+        type="button"
         onClick={() => {
-          window.open(siteConfig?.links?.github, "_blank");
+          window.open(siteConfig.links.github, "_blank", "noopener,noreferrer");
         }}
       >
         <Github size={28} />
@@ -23,9 +25,15 @@ export default function ContactButtons() {
         as="button"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.1 }}
-        className="p-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500 transition-transform duration-300"
+        className="rounded-md bg-blue-600 p-3 text-white shadow-sm shadow-blue-500/25 transition duration-200 hover:bg-blue-500"
+        aria-label="Open LinkedIn profile"
+        type="button"
         onClick={() => {
-          window.open(siteConfig?.links?.linkedIn, "_blank");
+          window.open(
+            siteConfig.links.linkedIn,
+            "_blank",
+            "noopener,noreferrer"
+          );
         }}
       >
         <Linkedin size={28} />

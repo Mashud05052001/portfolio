@@ -9,11 +9,11 @@ export const BlogCardSkeleton = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className="animate-pulse rounded-lg overflow-hidden shadow-lg dark:shadow-md dark:shadow-slate-700"
+      className="surface-card animate-pulse overflow-hidden"
     >
-      <div className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden flex">
+      <div className="flex flex-col overflow-hidden sm:flex-row">
         {/* Image Skeleton */}
-        <div className="w-1/3 h-60 bg-gray-300 dark:bg-gray-700" />
+        <div className="h-48 w-full bg-gray-300 dark:bg-gray-700 sm:h-auto sm:w-2/5" />
 
         {/* Content Skeleton */}
         <div className="p-6 flex-1 flex flex-col justify-around">
@@ -41,25 +41,25 @@ export const BlogCardSkeleton = () => {
 
 const HomeBlogSkeleton = ({ length = 3 }: { length?: number }) => {
   return (
-    <section className={`py-24`} id="blogs">
-      <div className="container mx-auto px-4">
+    <section className="site-section" id="blogs">
+      <div className="section-container">
         <MotionElement
           as="h2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-4xl font-bold text-center mb-16"
+          className="section-heading mb-14 text-center"
         >
           My Blogs
         </MotionElement>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 ">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {Array.from({ length: length }).map((_, index) => (
             <BlogCardSkeleton key={index} />
           ))}
         </div>
-        <div className="mt-16 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <Link href="/blogs">
             <CommonButton buttonText="View All Blogs" className="" />
           </Link>

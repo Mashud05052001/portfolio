@@ -17,9 +17,9 @@ export default function ProjectCart({ project }: TProps) {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className=" rounded-lg overflow-hidden shadow-lg dark:shadow-md dark:shadow-slate-700"
+      className="surface-card surface-card-hover flex h-full flex-col overflow-hidden"
     >
-      <div className="h-48">
+      <div className="h-48 overflow-hidden border-b border-slate-100 dark:border-slate-800">
         <Image
           src={project?.image}
           alt={project?.title}
@@ -28,48 +28,51 @@ export default function ProjectCart({ project }: TProps) {
           height={1000}
         />
       </div>
-      <div className="p-6">
+      <div className="flex flex-1 flex-col p-5">
         <Link
-          className="sm:text-xl font-medium text-gray-900 dark:text-white hover:text-blue-600 duration-100"
+          className="font-semibold text-slate-900 duration-100 hover:text-blue-700 dark:text-white dark:hover:text-blue-200 sm:text-xl"
           href={`/projects/${project?._id}`}
         >
           {project?.title}
         </Link>
-        <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2 mt-2 text-sm">
+        <p className="mb-4 mt-2 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
           {project?.overview}
         </p>
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="mb-5 flex flex-wrap gap-2">
           {project?.tech.map((tech, i) => (
             <small
               key={i}
-              className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm dark:bg-blue-900 dark:text-white"
+              className="soft-chip text-xs"
             >
               {tech}
             </small>
           ))}
         </div>
-        <div className="flex gap-6 pt-3">
+        <div className="mt-auto flex flex-wrap gap-4 pt-3">
           <Link
             href={project?.live}
-            className="flex items-center gap-2 text-gray-700 hover:text-black dark:text-gray-300 dark:hover:text-white"
+            className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-200"
             target="_blank"
+            rel="noreferrer"
           >
             <ExternalLink size={20} />
             <small>Live Demo</small>
           </Link>
           <Link
             href={project?.githubClient}
-            className="flex items-center gap-2 text-gray-700 hover:text-black dark:text-gray-300 dark:hover:text-white"
+            className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-200"
             target="_blank"
+            rel="noreferrer"
           >
             <Github size={20} />
             <small>{project?.githubServer ? "Client" : "Code"}</small>
           </Link>
           {project?.githubServer && (
             <Link
-              href={project?.githubServer!}
-              className="flex items-center gap-2 text-gray-700 hover:text-black dark:text-gray-300 dark:hover:text-white"
+              href={project.githubServer}
+              className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-200"
               target="_blank"
+              rel="noreferrer"
             >
               <Github size={20} />
               <small>Server</small>

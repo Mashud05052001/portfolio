@@ -18,7 +18,7 @@
 - Node.js
 - Express.js
 - MongoDB
-- PortgreSQL
+- PostgreSQL
 - Prisma
 
 ### Tools & Others

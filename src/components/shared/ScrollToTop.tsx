@@ -31,7 +31,7 @@ export default function ScrollToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="fixed bottom-10 right-10  text-blue-600 border-[3px] border-blue-600 dark:text-white dark:border-white rounded-full p-2 cursor-pointer shadow-lg"
+          className="fixed bottom-6 right-6 z-50 cursor-pointer rounded-md border border-blue-200 bg-white/90 p-3 text-blue-700 shadow-lg shadow-slate-300/50 backdrop-blur transition hover:bg-blue-50 dark:border-blue-400/30 dark:bg-slate-900/90 dark:text-blue-100 dark:shadow-black/30 dark:hover:bg-blue-400/10"
           onClick={scrollToTop}
           initial={{ opacity: 0, scale: 0.1 }}
           animate={{ opacity: 1, scale: 1 }}

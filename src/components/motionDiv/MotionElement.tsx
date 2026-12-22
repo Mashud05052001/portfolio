@@ -4,7 +4,7 @@ import React, { MouseEventHandler } from "react";
 
 type MotionElements = keyof typeof motion;
 
-interface TProps extends MotionProps {
+interface TProps extends MotionProps, React.AriaAttributes {
   style?: React.CSSProperties;
   children: React.ReactNode;
   className?: string;
@@ -12,6 +12,7 @@ interface TProps extends MotionProps {
   as?: MotionElements;
   href?: string;
   onClick?: MouseEventHandler<HTMLButtonElement> | undefined;
+  type?: "button" | "submit" | "reset";
 }
 
 const MotionElement: React.FC<TProps> = ({
@@ -28,6 +29,8 @@ const MotionElement: React.FC<TProps> = ({
   whileHover,
   href,
   onClick,
+  type,
+  ...rest
 }) => {
   const Element = motion[as] as React.ElementType;
 
@@ -44,6 +47,8 @@ const MotionElement: React.FC<TProps> = ({
       className={className}
       href={href}
       onClick={onClick}
+      type={type}
+      {...rest}
     >
       {children}
     </Element>
