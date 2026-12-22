@@ -1,112 +1,106 @@
 "use client";
 
 import { siteConfig } from "@/src/config/site";
-import {
-  NavbarContent,
-  NavbarItem,
-  NavbarMenu,
-  NavbarMenuToggle,
-  Navbar as NextUINavbar,
-} from "@nextui-org/navbar";
-import { useState } from "react";
-import MotionDiv from "../motionDiv/MotionDiv";
-import { ThemeSwitch } from "../theme-switch";
-import NavbarLogo from "./NavbarLogo";
-import NavLink from "./NavLink";
+import logo from "../../../public/logo.png";
+import logoDark from "../../../public/logo1.png";
+import clsx from "clsx";
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navItems = siteConfig?.navItems;
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    setActiveId(null);
+    if (pathname !== "/") return;
+
+    // A section is active while it crosses a line 30% down the screen.
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        }),
+      { rootMargin: "-30% 0px -70% 0px" }
+    );
+    document
+      .querySelectorAll("section[id]")
+      .forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const links = siteConfig.navItems.map((item) => (
+    <Link
+      key={item.id}
+      href={`/#${item.id}`}
+      aria-current={activeId === item.id ? "true" : undefined}
+      onClick={() => setIsMenuOpen(false)}
+      className={clsx(
+        "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:text-blue-700 dark:hover:text-blue-300",
+        activeId === item.id
+          ? "text-blue-700 dark:text-blue-300"
+          : "text-slate-600 dark:text-slate-300"
+      )}
+    >
+      {item.label}
+    </Link>
+  ));
 
   return (
-    <NextUINavbar
-      maxWidth="xl"
-      shouldHideOnScroll={false}
-      isBordered
-      isMenuOpen={isMenuOpen}
-      onMenuOpenChange={setIsMenuOpen}
-      className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/80"
-    >
-      <div className="flex items-center w-full justify-between">
-        <MotionDiv
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <NavbarLogo />
-          {/* <NavbarBrand as="li" className="gap-3 max-w-fit">
-            <NavLink className="flex justify-start items-center" href="/">
-              <p className="font-bold">
-                <span className="text-3xl text-common-500 dark:text-common-200">
-                  <Image
-                    src={websiteLogo}
-                    alt="Logo"
-                    width={100}
-                    height={100}
-                    className="w-14 h-14 rounded-full "
-                  />
-                </span>
-              </p>
-            </NavLink>
-          </NavbarBrand> */}
-        </MotionDiv>
-        <div>
-          <ul className="hidden md:flex gap-2 sm:gap-4 justify-start">
-            {navItems.map((item, index) => (
-              <MotionDiv
-                key={item?.href}
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                viewport={{ once: true }}
-              >
-                <NavbarItem>
-                  <NavLink
-                    href={item.href}
-                    className="rounded-md px-3 py-2 text-sm hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-400/10 dark:hover:text-blue-200"
-                  >
-                    {item.label}
-                  </NavLink>
-                </NavbarItem>
-              </MotionDiv>
-            ))}
-            <MotionDiv
-              initial={{ opacity: 0, y: -20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.9 }}
-            >
-              <ThemeSwitch />
-            </MotionDiv>
-          </ul>
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+      <div className="section-container flex h-16 items-center justify-between">
+        <Link href="/" aria-label="Home">
+          <Image
+            src={logo}
+            alt=""
+            className="h-10 w-10 object-contain dark:hidden"
+            priority
+          />
+          <Image
+            src={logoDark}
+            alt=""
+            className="hidden h-10 w-10 object-contain dark:block"
+            priority
+          />
+        </Link>
+
+        <div className="flex items-center gap-1">
+          <nav aria-label="Main" className="hidden md:flex">
+            {links}
+          </nav>
+          <ThemeToggle />
+          <button
+            type="button"
+            className="icon-link md:hidden"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            {isMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
         </div>
       </div>
 
-      <NavbarContent className="md:hidden basis-1 pl-4 space-x-2" justify="end">
-        <MotionDiv
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+      {isMenuOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="section-container flex flex-col border-t border-slate-200 py-3 dark:border-slate-800 md:hidden"
         >
-          <ThemeSwitch />
-          <NavbarMenuToggle />
-        </MotionDiv>
-      </NavbarContent>
-
-      {/* Toggle bar for small screen */}
-      <NavbarMenu>
-        <div className="flex flex-col space-y-2 mt-3">
-          {navItems?.map((item) => (
-            <NavLink
-              key={item.href}
-              href={item.href}
-              className="w-full rounded-md px-4 py-3 text-slate-700 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-200 dark:hover:bg-blue-400/10 dark:hover:text-blue-200"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </div>
-      </NavbarMenu>
-    </NextUINavbar>
+          {links}
+        </nav>
+      )}
+    </header>
   );
 };

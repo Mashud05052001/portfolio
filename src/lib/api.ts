@@ -4,51 +4,38 @@ import { TReturnData, TReturnWithMetaData } from "@/src/types";
 const REVALIDATE_SECONDS = 120;
 const REQUEST_TIMEOUT_MS = 8000;
 
-const getApiUrl = (path: string) => {
+const request = (path: string) => {
   const baseAPI = envConfig.baseAPI?.replace(/\/$/, "");
-  const apiPath = path.replace(/^\//, "");
+  if (!baseAPI) throw new Error("NEXT_PUBLIC_BASE_API is not set");
 
-  return baseAPI ? `${baseAPI}/${apiPath}` : null;
+  return fetch(`${baseAPI}/${path}`, {
+    next: { revalidate: REVALIDATE_SECONDS },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
 };
 
-const getFetchOptions = (): RequestInit & { next: { revalidate: number } } => ({
-  next: { revalidate: REVALIDATE_SECONDS },
-  signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-});
-
-export async function getCollection<T>(path: string): Promise<T[]> {
-  const url = getApiUrl(path);
-
-  if (!url) return [];
-
+/** Returns null when the API can't be reached, so callers can tell that from an empty list. */
+export async function getCollection<T>(path: string): Promise<T[] | null> {
   try {
-    const response = await fetch(url, getFetchOptions());
-
-    if (!response.ok) return [];
+    const response = await request(path);
+    if (!response.ok) throw new Error(`API responded ${response.status}`);
 
     const payload = (await response.json()) as TReturnWithMetaData<T[]>;
-    const data = payload?.data?.data;
-
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
+    return payload.data.data;
+  } catch (error) {
+    console.error(`Could not load ${path}:`, error);
+    return null;
   }
 }
 
+/** Returns null when the item doesn't exist, and throws when the API is failing. */
 export async function getItem<T>(path: string): Promise<T | null> {
-  const url = getApiUrl(path);
-
-  if (!url) return null;
-
-  try {
-    const response = await fetch(url, getFetchOptions());
-
-    if (!response.ok) return null;
-
-    const payload = (await response.json()) as TReturnData<T>;
-
-    return payload?.success && payload?.data ? payload.data : null;
-  } catch {
-    return null;
+  const response = await request(path);
+  if (response.status >= 500) {
+    throw new Error(`API responded ${response.status} for ${path}`);
   }
+  if (!response.ok) return null;
+
+  const payload = (await response.json()) as TReturnData<T>;
+  return payload.data;
 }

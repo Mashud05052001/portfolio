@@ -34,7 +34,10 @@ export default function PInput({
 }: TProps) {
   const [isVisible, setIsVisible] = useState(false);
 
-  const generateInput = (field: ControllerRenderProps<FieldValues, string>) => {
+  const generateInput = (
+    field: ControllerRenderProps<FieldValues, string>,
+    errorMessage?: string
+  ) => {
     const { value, onChange, ...restField } = field;
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { onBlur, ...otherRestField } = restField;
@@ -47,6 +50,9 @@ export default function PInput({
           onChange={(e) => onChange(e.target.value)}
           {...restField}
           size={size}
+          autoComplete={name}
+          isInvalid={Boolean(errorMessage)}
+          errorMessage={errorMessage}
           label={label}
           variant={variant}
           type={isVisible ? "text" : "password"}
@@ -92,6 +98,9 @@ export default function PInput({
         }}
         {...otherRestField}
         size={size}
+        autoComplete={name}
+        isInvalid={Boolean(errorMessage)}
+        errorMessage={errorMessage}
         label={
           type === "textEmail" ? (
             <div className="flex items-center">
@@ -124,12 +133,7 @@ export default function PInput({
       defaultValue={defaultValue} // Pass defaultValue to Controller
       render={({ field, fieldState: { error } }) => (
         <div className="relative">
-          {generateInput(field)}
-          {error && (
-            <div className="absolute left-1 bottom-[-1.4rem] text-red-500 whitespace-nowrap overflow-hidden text-sm font-medium text-ellipsis">
-              <small>{error.message}</small>
-            </div>
-          )}
+          {generateInput(field, error?.message)}
         </div>
       )}
     />

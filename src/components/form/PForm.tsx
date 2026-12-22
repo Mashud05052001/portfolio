@@ -33,10 +33,7 @@ export default function PForm({
     <FormProvider {...methods}>
       <form
         className={`${className}`}
-        onSubmit={methods.handleSubmit((data) => {
-          onSubmit(data);
-          methods.reset();
-        })}
+        onSubmit={methods.handleSubmit(onSubmit)}
       >
         {children}
       </form>

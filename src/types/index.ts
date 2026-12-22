@@ -14,14 +14,60 @@ export type TClassName = {
   className?: string;
 };
 
-export type TSkillData = {
+export type TProfile = {
+  name: string;
+  headline: string;
+  intro: string;
+  photo: string | StaticImageData;
+  about: string[];
+  highlights: {
+    icon: "frontend" | "backend" | "research";
+    title: string;
+    description: string;
+  }[];
+  email: string;
+  phone: string;
+  location: string;
+  github: string;
+  linkedin: string;
+  resume: string;
+  contactText: string;
+};
+
+export type TSkillGroup = {
   _id: string;
   order: number;
-  image: string;
+  title: string;
+  skills: { name: string; image?: string }[];
+};
+
+export type TResearch = {
+  _id: string;
+  order: number;
+  label: string;
+  title: string;
+  venue: string;
+  status: string;
+  period: string;
+  points: string[];
+  metrics: { value: string; label: string }[];
+  tech: string[];
+};
+
+export type TActivity = {
+  _id: string;
+  order: number;
+  title: string;
+  organization: string;
+  period: string;
+  description: string;
+};
+
+export type TLanguage = {
+  _id: string;
+  order: number;
   name: string;
-  isDeleted: boolean;
-  createdAt: string;
-  updatedAt: string;
+  level: string;
 };
 
 export type TProject = {
@@ -36,8 +82,6 @@ export type TProject = {
   live: string;
   githubClient: string;
   githubServer?: string;
-  isDeleted: boolean;
-  createdAt: string;
 };
 
 export type TBlog = {
@@ -81,12 +125,19 @@ export type TEducation = {
   order: number;
   course: string;
   institution: string;
-  location?: string;
-  startDate: string;
-  endDate?: string | null;
-  isDeleted: boolean;
-  createdAt: string;
-  updatedAt: string;
+  period: string;
+  result?: string;
+  details?: string;
+};
+
+export type TPortfolioContent = {
+  profile: TProfile;
+  education: TEducation[];
+  research: TResearch[];
+  skillGroups: TSkillGroup[];
+  leadership: TActivity[];
+  awards: TActivity[];
+  languages: TLanguage[];
 };
 
 export type TExperience = {

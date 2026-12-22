@@ -1,58 +1,71 @@
 import "@/src/styles/globals.css";
-import clsx from "clsx";
-import { Metadata, Viewport } from "next";
-
-import { Providers } from "./providers";
-
 import { fontSans } from "@/src/config/fonts";
 import { siteConfig } from "@/src/config/site";
+import { getPortfolioContent } from "@/src/lib/content";
+import clsx from "clsx";
+import { Metadata, Viewport } from "next";
 import { Navbar } from "../components/shared/Navbar";
 import ScrollToTop from "../components/shared/ScrollToTop";
+import { Providers } from "./providers";
 
-const currentYear = new Date().getFullYear();
+export async function generateMetadata(): Promise<Metadata> {
+  const { profile } = await getPortfolioContent();
+  const title = `${profile.name} | ${profile.headline}`;
 
-export const metadata: Metadata = {
-  title: {
-    default: siteConfig.name,
-    template: `%s - ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  icons: {
-    icon: "/favicon.ico",
-  },
-};
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: { default: title, template: `%s | ${profile.name}` },
+    description: profile.intro,
+    openGraph: {
+      type: "website",
+      siteName: profile.name,
+      title,
+      description: profile.intro,
+    },
+    twitter: { card: "summary_large_image" },
+    icons: { icon: "/favicon.ico" },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { profile } = await getPortfolioContent();
+
   return (
-    <html suppressHydrationWarning lang="en">
-      <head />
+    <html suppressHydrationWarning lang="en" data-scroll-behavior="smooth">
       <body
         className={clsx(
-          "min-h-screen bg-background font-sans antialiased text-slate-900",
-          fontSans.variable,
-          "dark:bg-slate-950 dark:text-slate-100 "
+          "min-h-screen bg-white font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100",
+          fontSans.variable
         )}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
-          <div className="relative flex flex-col min-h-screen">
+          <a
+            href="#main"
+            className="primary-action sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60]"
+          >
+            Skip to content
+          </a>
+          <div className="flex min-h-screen flex-col">
             <Navbar />
-            <main className="w-full flex-grow">{children}</main>
-            <ScrollToTop />
-            <footer className="border-t border-slate-200/80 bg-white/55 py-5 text-center text-sm text-slate-500 backdrop-blur dark:border-slate-800 dark:bg-slate-950/55 dark:text-slate-400">
-              © {currentYear} All Rights Reserved to Mashudur Rahman
+            <main id="main" className="flex-grow">
+              {children}
+            </main>
+            <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+              © {new Date().getFullYear()} {profile.name}
             </footer>
           </div>
+          <ScrollToTop />
         </Providers>
       </body>
     </html>

@@ -1,55 +1,81 @@
-import { TClassName } from "@/src/types";
+import { getPortfolioContent } from "@/src/lib/content";
+import { Download, FileText, Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
-import MotionElement from "../../motionDiv/MotionElement";
-import ResumeButton from "./ResumeButton";
-import myPicture from "../../../assets/myPicture.jpg";
 
-export default function Designation({ className }: TClassName) {
+export default async function Designation() {
+  const { profile } = await getPortfolioContent();
+
   return (
-    <section
-      className={`relative flex min-h-[calc(100svh-65px)] items-center overflow-hidden ${className} `}
-      id="home"
-    >
-      <div className="section-container py-16 sm:py-20">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <MotionElement
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-2xl"
-          >
-            <span className="soft-chip mb-5">Full Stack Developer</span>
-            <h1 className="mb-4 text-4xl font-bold text-slate-950 dark:text-white sm:text-5xl">
-              Mashudur Rahman Mahi
-            </h1>
-            <h2 className="mb-6 text-2xl font-semibold text-blue-700 dark:text-blue-200">
-              Full Stack Developer
-            </h2>
-            <p className="section-copy mb-8 max-w-xl">
-              I build scalable MERN and Next.js applications with clean UI,
-              reliable APIs, and production-ready deployment workflows.
-            </p>
-            <ResumeButton />
-          </MotionElement>
+    <section id="home" aria-label="Introduction">
+      <div className="section-container grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:py-24">
+        <div>
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+            {profile.name}
+          </h1>
+          <p className="mt-4 text-xl font-medium text-blue-700 dark:text-blue-300">
+            {profile.headline}
+          </p>
+          <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">
+            {profile.intro}
+          </p>
 
-          <MotionElement
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative mx-auto w-full max-w-[25rem]"
-          >
-            <div className="relative aspect-square overflow-hidden rounded-lg border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-300/60 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/40">
-              <Image
-                // src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80"
-                src={myPicture}
-                alt="Mashudur Rahman Mahi"
-                className="rounded-md object-cover"
-                fill
-                priority
-                sizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 288px"
-              />
-            </div>
-          </MotionElement>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="primary-action"
+            >
+              <FileText className="h-4 w-4" />
+              View Resume
+            </a>
+            <a
+              href={profile.resume}
+              download={`${profile.name.replaceAll(" ", "-")}-Resume.pdf`}
+              className="secondary-action"
+            >
+              <Download className="h-4 w-4" />
+              Download
+            </a>
+          </div>
+          <div className="-ml-3 mt-4 flex">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub profile"
+              className="icon-link"
+            >
+              <Github className="h-5 w-5" />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn profile"
+              className="icon-link"
+            >
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label="Send an email"
+              className="icon-link"
+            >
+              <Mail className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+
+        <div className="relative order-first aspect-square w-40 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 md:order-none md:aspect-[4/5] md:w-full">
+          <Image
+            src={profile.photo}
+            alt={profile.name}
+            fill
+            priority
+            sizes="(min-width: 768px) 320px, 160px"
+            className="object-cover object-top"
+          />
         </div>
       </div>
     </section>

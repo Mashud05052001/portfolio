@@ -1,73 +1,40 @@
-import { Code2, Palette, Terminal } from "lucide-react";
-import MotionElement from "../../motionDiv/MotionElement";
+import { getPortfolioContent } from "@/src/lib/content";
+import { BrainCircuit, Code2, Terminal } from "lucide-react";
+import Section from "../../shared/Section";
 
-export default function AboutMe({ className }: { className?: string }) {
-  const skills = [
-    {
-      icon: <Code2 className="w-6 h-6" />,
-      title: "Frontend Development",
-      description: "Expert in React, TypeScript, and modern CSS frameworks",
-    },
-    {
-      icon: <Terminal className="w-6 h-6" />,
-      title: "Backend Development",
-      description: "Proficient in Node.js, Express.js, and database management",
-    },
-    {
-      icon: <Palette className="w-6 h-6" />,
-      title: "UI/UX Design",
-      description: "Creating beautiful and intuitive user interfaces",
-    },
-  ];
+const highlightIcons = {
+  frontend: Code2,
+  backend: Terminal,
+  research: BrainCircuit,
+};
+
+export default async function AboutMe() {
+  const { profile } = await getPortfolioContent();
 
   return (
-    <section className={`site-section ${className} `} id="about-me">
-      <div className="section-container">
-        <MotionElement
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mx-auto mb-14 max-w-3xl text-center"
-        >
-          <h2 className="section-heading mb-6">
-            About Me
-          </h2>
-          <p className="section-copy">
-            I’m Mashudur Rahman Mahi, a Full Stack Developer passionate about
-            creating seamless, high-performance web applications. With attention
-            to detail and a focus on scalable solutions, I deliver exceptional
-            user experiences tailored to business needs.
-            <br />
-            Beyond coding, I explore new technologies and stay ahead in web
-            development, bridging innovation with practicality for impactful
-            solutions.
-          </p>
-        </MotionElement>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((skill, index) => (
-            <MotionElement
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              viewport={{ once: true }}
-              className="surface-card surface-card-hover h-full p-6 text-center"
-            >
-              <div className="icon-bubble mx-auto mb-4">
-                {skill.icon}
-              </div>
-              <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-white">
-                {skill.title}
-              </h3>
-              <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-                {skill.description}
-              </p>
-            </MotionElement>
-          ))}
-        </div>
+    <Section id="about-me" title="About">
+      <div className="space-y-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
+        {profile.about.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
       </div>
-    </section>
+      <ul className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+        {profile.highlights.map((highlight) => {
+          const Icon = highlightIcons[highlight.icon];
+
+          return (
+            <li key={highlight.title}>
+              <Icon className="h-5 w-5 text-blue-700 dark:text-blue-300" />
+              <h3 className="mt-3 font-semibold text-slate-900 dark:text-white">
+                {highlight.title}
+              </h3>
+              <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                {highlight.description}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
   );
 }

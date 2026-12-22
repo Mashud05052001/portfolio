@@ -39,12 +39,9 @@ export default function PTextarea({
             variant={variant}
             minRows={rows}
             className={className}
+            isInvalid={Boolean(error)}
+            errorMessage={error?.message}
           />
-          {error && (
-            <div className="absolute left-1 bottom-[-1.4rem] text-red-500 whitespace-nowrap overflow-hidden text-sm font-medium text-ellipsis">
-              <small>{error.message}</small>
-            </div>
-          )}
         </div>
       )}
     />

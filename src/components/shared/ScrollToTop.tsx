@@ -1,47 +1,29 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowBigUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
+    const onScroll = () => setIsVisible(window.scrollY > 600);
 
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
+  if (!isVisible) return null;
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          className="fixed bottom-6 right-6 z-50 cursor-pointer rounded-md border border-blue-200 bg-white/90 p-3 text-blue-700 shadow-lg shadow-slate-300/50 backdrop-blur transition hover:bg-blue-50 dark:border-blue-400/30 dark:bg-slate-900/90 dark:text-blue-100 dark:shadow-black/30 dark:hover:bg-blue-400/10"
-          onClick={scrollToTop}
-          initial={{ opacity: 0, scale: 0.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.1 }}
-          transition={{ duration: 0.2 }}
-          whileHover={{ scale: 1.1 }}
-        >
-          <ArrowBigUp className="" />
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      aria-label="Back to top"
+      onClick={() => window.scrollTo({ top: 0 })}
+      className="surface-card fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center text-slate-700 transition-colors hover:text-blue-700 dark:text-slate-200 dark:hover:text-blue-300"
+    >
+      <ArrowUp className="h-5 w-5" />
+    </button>
   );
 }

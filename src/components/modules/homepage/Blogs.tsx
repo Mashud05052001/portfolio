@@ -1,44 +1,28 @@
-import { getCollection } from "@/src/lib/api";
-import { TBlog, TClassName } from "@/src/types";
+import { getBlogs } from "@/src/lib/content";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import MotionElement from "../../motionDiv/MotionElement";
-import CommonButton from "../../shared/CommonButton";
+import Section from "../../shared/Section";
 import { BlogCard } from "../blogs/BlogCard";
 
-export default async function Blogs({ className }: TClassName) {
-  const allBlogs = await getCollection<TBlog>("blog?sort=order&limit=3");
+const FEATURED_COUNT = 2;
+
+export default async function Blogs() {
+  const blogs = await getBlogs();
+
+  if (!blogs?.length) return null;
 
   return (
-    <section className={`site-section ${className}`} id="blogs">
-      <div className="section-container">
-        <MotionElement
-          as="h2"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="section-heading mb-14 text-center"
-        >
-          My Blogs
-        </MotionElement>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {allBlogs.length ? (
-            allBlogs.map((blog, index) => (
-              <BlogCard index={index} blog={blog} key={blog._id} />
-            ))
-          ) : (
-            <p className="col-span-full text-center text-gray-600 dark:text-gray-300">
-              Blogs will be available soon.
-            </p>
-          )}
-        </div>
-        <div className="mt-12 flex justify-center">
-          <Link href="/blogs">
-            <CommonButton buttonText="View All Blogs" className="" />
-          </Link>
-        </div>
+    <Section id="blogs" title="Writing">
+      <div className="space-y-8">
+        {blogs.slice(0, FEATURED_COUNT).map((blog) => (
+          <BlogCard blog={blog} headingLevel="h3" key={blog._id} />
+        ))}
       </div>
-    </section>
+      {blogs.length > FEATURED_COUNT && (
+        <Link href="/blogs" className="text-link mt-8">
+          All posts <ArrowRight className="h-4 w-4" />
+        </Link>
+      )}
+    </Section>
   );
 }
