@@ -1,14 +1,15 @@
+import { TSection } from "@/src/types";
 import { ReactNode } from "react";
 import Reveal from "../animation/Reveal";
 
 type TProps = {
-  id: string;
-  title: string;
-  lead?: string;
+  section: TSection;
   children: ReactNode;
 };
 
-export default function Section({ id, title, lead, children }: TProps) {
+export default function Section({ section, children }: TProps) {
+  const { id, title, lead } = section;
+
   return (
     <section
       id={id}
@@ -23,7 +24,9 @@ export default function Section({ id, title, lead, children }: TProps) {
           {title}
         </h2>
         {lead && (
-          <p className="mt-4 max-w-2xl text-balance text-lg leading-8 text-muted">{lead}</p>
+          <p className="mt-4 max-w-2xl text-balance text-lg leading-8 text-muted">
+            {lead}
+          </p>
         )}
       </Reveal>
       {children}

@@ -31,7 +31,7 @@ function StackCard({ project, index, count, progress }: TCardProps) {
         <div className="flex flex-col p-6 sm:p-10">
           <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
             <Link
-              href={`/projects/${project._id}`}
+              href={`/projects/${project.slug}`}
               className="transition-colors hover:text-visual"
             >
               {project.title}

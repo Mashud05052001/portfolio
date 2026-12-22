@@ -1,5 +1,6 @@
 "use client";
 
+import { sendMessage } from "@/src/actions/send-message";
 import { contactMeEmailSchema } from "@/src/schema/contact-email.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
@@ -19,22 +20,38 @@ export default function ContactForm({ email }: { email: string }) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    reset,
+    formState: { errors, isSubmitting },
   } = useForm<TContactForm>({ resolver: zodResolver(contactMeEmailSchema) });
 
   // Opens the visitor's email app. Their text stays in the form, because the
   // page can't tell whether the email was really sent.
-  const onSubmit = (data: TContactForm) => {
+  const openEmailApp = (data: TContactForm) => {
     const subject = encodeURIComponent(`Portfolio message from ${data.name}`);
     const body = encodeURIComponent(
-      `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
+      `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`,
     );
 
     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-    toast.info(
-      `Opening your email app. If nothing opens, write to ${email}.`,
-      { duration: 8000 }
-    );
+    toast.info(`Opening your email app. If nothing opens, write to ${email}.`, {
+      duration: 8000,
+    });
+  };
+
+  const onSubmit = async (data: TContactForm) => {
+    const result = await sendMessage(data).catch(() => "failed" as const);
+
+    if (result === "sent") {
+      reset();
+      toast.success("Message sent. Thank you, I’ll reply by email.");
+    } else if (result === "not-configured") {
+      openEmailApp(data);
+    } else {
+      toast.error("Your message couldn’t be sent.", {
+        duration: 15000,
+        action: { label: "Use email app", onClick: () => openEmailApp(data) },
+      });
+    }
   };
 
   return (
@@ -67,9 +84,23 @@ export default function ContactForm({ email }: { email: string }) {
           </div>
         );
       })}
-      <button type="submit" className="primary-action w-full sm:w-auto">
+      {/* Hidden from people. Spam bots fill it in and give themselves away. */}
+      <div hidden>
+        <label htmlFor="website">Leave this empty</label>
+        <input
+          id="website"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
+      </div>
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="primary-action w-full disabled:opacity-60 sm:w-auto"
+      >
         <Send className="h-4 w-4" />
-        Write email
+        {isSubmitting ? "Sending…" : "Send message"}
       </button>
     </form>
   );

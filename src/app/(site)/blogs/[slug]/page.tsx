@@ -1,24 +1,27 @@
 import BackLink from "@/src/components/shared/BackLink";
 import HtmlDescription from "@/src/components/shared/HtmlDescription";
-import { getBlog, getBlogs } from "@/src/lib/content";
+import { getContent } from "@/src/lib/content";
 import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
 type TProps = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
+};
+
+const findBlog = async (params: TProps["params"]) => {
+  const { slug } = await params;
+  const { blog } = await getContent();
+  return blog.find((item) => item.slug === slug) ?? notFound();
 };
 
 export async function generateStaticParams() {
-  return ((await getBlogs()) ?? []).map(({ _id }) => ({ id: _id }));
+  return (await getContent()).blog.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: TProps): Promise<Metadata> {
-  const blog = await getBlog((await params).id);
-  if (!blog) notFound();
-
-  const { title, overview, image, _id } = blog;
-  const url = `/blogs/${_id}`;
+  const { title, overview, image, slug } = await findBlog(params);
+  const url = `/blogs/${slug}`;
 
   return {
     title,
@@ -35,19 +38,14 @@ export async function generateMetadata({ params }: TProps): Promise<Metadata> {
 }
 
 export default async function SingleBlog({ params }: TProps) {
-  const blog = await getBlog((await params).id);
-  if (!blog) notFound();
+  const blog = await findBlog(params);
 
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <BackLink href="/blogs" text="All posts" />
-      <p className="mb-2 text-sm text-muted">
-        {blog.category}
-      </p>
+      <p className="mb-2 text-sm text-muted">{blog.category}</p>
       <h1 className="page-heading">{blog.title}</h1>
-      <p className="mt-4 text-lg leading-8 text-muted">
-        {blog.overview}
-      </p>
+      <p className="mt-4 text-lg leading-8 text-muted">{blog.overview}</p>
       <div className="relative my-8 aspect-video overflow-hidden rounded-2xl border border-line">
         <Image
           src={blog.image}

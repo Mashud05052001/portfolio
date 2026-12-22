@@ -15,13 +15,19 @@ function Connector({ dot, delay }: { dot: string; delay: number }) {
       <span className="absolute left-1/2 top-full h-8 w-px bg-line md:hidden">
         <span
           style={style}
-          className={clsx("pulse-y absolute -left-[3px] h-[7px] w-[7px] rounded-full motion-reduce:hidden", dot)}
+          className={clsx(
+            "pulse-y absolute -left-[3px] h-[7px] w-[7px] rounded-full motion-reduce:hidden",
+            dot,
+          )}
         />
       </span>
       <span className="absolute left-full top-1/2 hidden h-px w-10 bg-line md:block">
         <span
           style={style}
-          className={clsx("pulse-x absolute -top-[3px] h-[7px] w-[7px] rounded-full motion-reduce:hidden", dot)}
+          className={clsx(
+            "pulse-x absolute -top-[3px] h-[7px] w-[7px] rounded-full motion-reduce:hidden",
+            dot,
+          )}
         />
       </span>
     </span>
@@ -52,14 +58,20 @@ export default function ModelDiagram({
         </div>
       ))}
       <div
-        className={clsx(box, "col-span-2 border-line md:col-span-1 md:row-span-2")}
+        className={clsx(
+          box,
+          "col-span-2 border-line md:col-span-1 md:row-span-2",
+        )}
       >
         <p className="font-semibold">{pipeline.fusion}</p>
         <p className="mt-1 text-sm text-muted">{pipeline.fusionNote}</p>
         <Connector dot="bg-fg" delay={1.8} />
       </div>
       <div
-        className={clsx(box, "col-span-2 !bg-fg text-bg md:col-span-1 md:row-span-2")}
+        className={clsx(
+          box,
+          "col-span-2 !bg-fg text-bg md:col-span-1 md:row-span-2",
+        )}
       >
         <p className="font-semibold">{pipeline.output}</p>
         <p className="mt-1 text-sm opacity-80">{pipeline.outputNote}</p>

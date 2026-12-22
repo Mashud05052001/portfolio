@@ -25,7 +25,7 @@ export const BlogCard = ({ blog, headingLevel: Heading }: TProps) => {
         </p>
         <Heading className="mt-1 font-display text-xl font-semibold">
           <Link
-            href={`/blogs/${blog._id}`}
+            href={`/blogs/${blog.slug}`}
             className="transition-colors hover:text-visual"
           >
             {blog.title}

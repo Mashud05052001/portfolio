@@ -1,18 +1,30 @@
-import { getPortfolioContent } from "@/src/lib/content";
+import { backupContent, getContent } from "@/src/lib/content";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const alt = "Mashudur Rahman Mahi, Full Stack Developer & AI Researcher";
+export const alt = `${backupContent.profile.name}, ${backupContent.profile.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function OpengraphImage() {
-  const { profile } = await getPortfolioContent();
-  const photo = await readFile(
-    path.join(process.cwd(), "src/assets/myPicture2.jpg"),
-    "base64"
+const getPhoto = async (photo = "") => {
+  // An uploaded photo, as a JPG because this image can't use WebP.
+  if (photo.startsWith("https://")) {
+    return photo.replace(
+      "/upload/",
+      "/upload/c_fill,g_north,w_640,h_854,f_jpg/",
+    );
+  }
+
+  const file = await readFile(
+    path.join(process.cwd(), "public/images/profile.jpg"),
+    "base64",
   );
+  return `data:image/jpeg;base64,${file}`;
+};
+
+export default async function OpengraphImage() {
+  const { profile } = await getContent();
 
   return new ImageResponse(
     (
@@ -37,7 +49,7 @@ export default async function OpengraphImage() {
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`data:image/jpeg;base64,${photo}`}
+          src={await getPhoto(profile.photo)}
           alt=""
           width={320}
           height={427}
@@ -45,6 +57,6 @@ export default async function OpengraphImage() {
         />
       </div>
     ),
-    size
+    size,
   );
 }

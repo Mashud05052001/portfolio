@@ -1,4 +1,4 @@
-import { getBlogs } from "@/src/lib/content";
+import { TSectionProps } from "@/src/types";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Reveal from "../../animation/Reveal";
@@ -7,13 +7,11 @@ import { BlogCard } from "../blogs/BlogCard";
 
 const FEATURED_COUNT = 2;
 
-export default async function Blogs() {
-  const blogs = await getBlogs();
-
-  if (!blogs?.length) return null;
+export default function Blogs({ section, content }: TSectionProps) {
+  const blogs = content.blog;
 
   return (
-    <Section id="blogs" title="Writing">
+    <Section section={section}>
       <Reveal className="space-y-8">
         {blogs.slice(0, FEATURED_COUNT).map((blog) => (
           <BlogCard blog={blog} headingLevel="h3" key={blog._id} />

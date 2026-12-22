@@ -1,22 +1,30 @@
-"use client";
-import DOMPurify from "dompurify";
-import { useEffect, useState } from "react";
+import sanitizeHtml from "sanitize-html";
 
-type TProps = { description: string };
-
-const HtmlDescription = ({ description }: TProps) => {
-  const [sanitizedHtml, setSanitizedHtml] = useState("");
-
-  // DOMPurify needs a browser DOM, so it can't run during server rendering.
-  useEffect(() => {
-    setSanitizedHtml(DOMPurify.sanitize(description ?? ""));
-  }, [description]);
+/** Shows HTML written in the dashboard, without anything unsafe in it. */
+export default function HtmlDescription({
+  description,
+}: {
+  description: string;
+}) {
+  const html = sanitizeHtml(description, {
+    allowedAttributes: { a: ["href", "target", "rel"], pre: ["tabindex"] },
+    transformTags: {
+      a: (tagName, { href = "" }) => ({
+        tagName,
+        attribs: {
+          href,
+          ...(/^https?:/.test(href) && { target: "_blank", rel: "noreferrer" }),
+        },
+      }),
+      // Long code scrolls sideways, so the keyboard has to reach it.
+      pre: sanitizeHtml.simpleTransform("pre", { tabindex: "0" }),
+    },
+  });
 
   return (
-    <div className="article-content dark:text-gray-300">
-      <div dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
-    </div>
+    <div
+      className="article-content"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   );
-};
-
-export default HtmlDescription;
+}

@@ -1,18 +1,20 @@
 "use client";
 
-import { siteConfig } from "@/src/config/site";
 import clsx from "clsx";
 import { FileText, Menu, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import logo from "../../../public/logo.png";
-import logoDark from "../../../public/logo1.png";
 import ScrollProgress from "../animation/ScrollProgress";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
-export const Navbar = ({ resume }: { resume: string }) => {
+type TProps = {
+  items: { id: string; label: string }[];
+  resume: string;
+};
+
+export const Navbar = ({ items, resume }: TProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
@@ -29,7 +31,7 @@ export const Navbar = ({ resume }: { resume: string }) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActiveId(entry.target.id);
         }),
-      { rootMargin: "-30% 0px -70% 0px" }
+      { rootMargin: "-30% 0px -70% 0px" },
     );
     document
       .querySelectorAll("section[id]")
@@ -54,24 +56,13 @@ export const Navbar = ({ resume }: { resume: string }) => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
 
-  const hasActiveLink = siteConfig.navItems.some(({ id }) => id === activeId);
+  const hasActiveLink = items.some(({ id }) => id === activeId);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur-lg">
       <div className="section-container flex h-[72px] items-center justify-between">
         <Link href="/" aria-label="Home">
-          <Image
-            src={logo}
-            alt=""
-            className="h-10 w-10 object-contain dark:hidden"
-            priority
-          />
-          <Image
-            src={logoDark}
-            alt=""
-            className="hidden h-10 w-10 object-contain dark:block"
-            priority
-          />
+          <Logo className="h-6 w-auto sm:h-7" />
         </Link>
 
         <nav
@@ -84,17 +75,17 @@ export const Navbar = ({ resume }: { resume: string }) => {
             style={indicator}
             className={clsx(
               "absolute inset-y-1 rounded-full bg-fg transition-all duration-500 ease-out",
-              !hasActiveLink && "opacity-0"
+              !hasActiveLink && "opacity-0",
             )}
           />
-          {siteConfig.navItems.map(({ id, label }) => (
+          {items.map(({ id, label }) => (
             <Link
               key={id}
               href={`/#${id}`}
               aria-current={activeId === id ? "true" : undefined}
               className={clsx(
                 "relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
-                activeId === id ? "text-bg" : "text-muted hover:text-fg"
+                activeId === id ? "text-bg" : "text-muted hover:text-fg",
               )}
             >
               {label}
@@ -138,7 +129,7 @@ export const Navbar = ({ resume }: { resume: string }) => {
           className="absolute inset-x-0 top-full h-[calc(100dvh-73px)] overflow-y-auto bg-bg lg:hidden"
         >
           <div className="section-container flex flex-col py-8">
-            {siteConfig.navItems.map(({ id, label }, index) => (
+            {items.map(({ id, label }, index) => (
               <Link
                 key={id}
                 href={`/#${id}`}

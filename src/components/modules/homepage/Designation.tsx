@@ -1,4 +1,5 @@
-import { getPortfolioContent } from "@/src/lib/content";
+import { getResumeUrl, getVisibleSections } from "@/src/lib/content";
+import { TContent } from "@/src/types";
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { CSSProperties } from "react";
 import RotatingPhrase from "../../animation/RotatingPhrase";
@@ -7,9 +8,12 @@ import Portrait from "./Portrait";
 
 const delay = (ms: number) => ({ "--delay": ms }) as CSSProperties;
 
-export default async function Designation() {
-  const { profile } = await getPortfolioContent();
-  const words = profile.name.split(" ");
+export default function Designation({ content }: { content: TContent }) {
+  const { profile } = content;
+  const words = profile.name.split(/\s+/);
+  const hasProjects = getVisibleSections(content).some(
+    ({ id }) => id === "projects",
+  );
   const socials = [
     { label: "GitHub profile", href: profile.github, icon: Github },
     { label: "LinkedIn profile", href: profile.linkedin, icon: Linkedin },
@@ -51,7 +55,7 @@ export default async function Designation() {
             className="rise mt-6 font-display text-2xl font-semibold sm:text-3xl"
             style={delay(700)}
           >
-            I build <RotatingPhrase phrases={profile.builds} />
+            {profile.buildsLead} <RotatingPhrase phrases={profile.builds} />
           </p>
           <p
             className="rise mt-4 max-w-xl text-lg leading-8 text-muted"
@@ -63,39 +67,46 @@ export default async function Designation() {
             className="rise mt-8 flex flex-wrap items-center gap-3"
             style={delay(900)}
           >
-            <a href="#projects" className="primary-action">
-              See my work
-              <ArrowDown className="h-4 w-4" />
-            </a>
+            {hasProjects && (
+              <a href="#projects" className="primary-action">
+                {profile.workButton}
+                <ArrowDown className="h-4 w-4" />
+              </a>
+            )}
             <a
-              href={profile.resume}
-              download={`${profile.name.replaceAll(" ", "-")}-Resume.pdf`}
+              href={getResumeUrl(content)}
+              download={`${words.join("-")}-Resume.pdf`}
               className="secondary-action bg-bg/70"
             >
               <Download className="h-4 w-4" />
-              Download resume
+              {profile.resumeButton}
             </a>
             <div className="flex">
-              {socials.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  {...(href.startsWith("http") && {
-                    target: "_blank",
-                    rel: "noreferrer",
-                  })}
-                  className="icon-link"
-                >
-                  <Icon className="h-5 w-5" />
-                </a>
-              ))}
+              {socials.map(
+                ({ label, href, icon: Icon }) =>
+                  href && (
+                    <a
+                      key={label}
+                      href={href}
+                      aria-label={label}
+                      {...(href.startsWith("http") && {
+                        target: "_blank",
+                        rel: "noreferrer",
+                      })}
+                      className="icon-link"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </a>
+                  ),
+              )}
             </div>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[17rem] sm:max-w-xs lg:max-w-none">
-          <Portrait src={profile.photo} alt={profile.name} />
-        </div>
+        {profile.photo && (
+          <div className="mx-auto w-full max-w-[17rem] sm:max-w-xs lg:max-w-none">
+            <Portrait src={profile.photo} alt={profile.name} />
+          </div>
+        )}
       </div>
     </section>
   );

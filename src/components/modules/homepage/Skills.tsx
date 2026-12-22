@@ -1,15 +1,13 @@
-import { getPortfolioContent } from "@/src/lib/content";
+import { TSectionProps } from "@/src/types";
 import Image from "next/image";
 import Reveal from "../../animation/Reveal";
 import Section from "../../shared/Section";
 
-export default async function Skills() {
-  const { skillGroups } = await getPortfolioContent();
-
+export default function Skills({ section, content }: TSectionProps) {
   return (
-    <Section id="skills" title="Skills">
+    <Section section={section}>
       <div className="border-b border-line">
-        {skillGroups.map((group) => (
+        {content["skill-group"].map((group) => (
           <Reveal
             key={group._id}
             className="grid gap-4 border-t border-line py-6 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-8"

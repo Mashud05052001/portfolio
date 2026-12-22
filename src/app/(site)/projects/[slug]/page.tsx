@@ -1,25 +1,28 @@
 import ProjectLinks from "@/src/components/modules/projects/ProjectLinks";
 import BackLink from "@/src/components/shared/BackLink";
 import HtmlDescription from "@/src/components/shared/HtmlDescription";
-import { getProject, getProjects } from "@/src/lib/content";
+import { getContent } from "@/src/lib/content";
 import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
 type TProps = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
+};
+
+const findProject = async (params: TProps["params"]) => {
+  const { slug } = await params;
+  const { project } = await getContent();
+  return project.find((item) => item.slug === slug) ?? notFound();
 };
 
 export async function generateStaticParams() {
-  return (await getProjects()).map(({ _id }) => ({ id: _id }));
+  return (await getContent()).project.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: TProps): Promise<Metadata> {
-  const project = await getProject((await params).id);
-  if (!project) notFound();
-
-  const { title, overview, image, _id } = project;
-  const url = `/projects/${_id}`;
+  const { title, overview, image, slug } = await findProject(params);
+  const url = `/projects/${slug}`;
 
   return {
     title,
@@ -29,14 +32,13 @@ export async function generateMetadata({ params }: TProps): Promise<Metadata> {
       title,
       description: overview,
       url,
-      images: [typeof image === "string" ? image : image.src],
+      images: [image],
     },
   };
 }
 
 export default async function SingleProject({ params }: TProps) {
-  const project = await getProject((await params).id);
-  if (!project) notFound();
+  const project = await findProject(params);
 
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">

@@ -1,4 +1,4 @@
-import { getPortfolioContent } from "@/src/lib/content";
+import { TSectionProps } from "@/src/types";
 import { BrainCircuit, Code2, Terminal } from "lucide-react";
 import Reveal from "../../animation/Reveal";
 import ScrollFillText from "../../animation/ScrollFillText";
@@ -10,12 +10,12 @@ const highlightIcons = {
   research: BrainCircuit,
 };
 
-export default async function AboutMe() {
-  const { profile } = await getPortfolioContent();
+export default function AboutMe({ section, content }: TSectionProps) {
+  const { profile } = content;
   const [opening, ...rest] = profile.about;
 
   return (
-    <Section id="about-me" title="About">
+    <Section section={section}>
       <ScrollFillText
         text={opening}
         className="max-w-5xl font-display text-2xl font-medium leading-snug sm:text-4xl sm:leading-snug"
@@ -25,25 +25,30 @@ export default async function AboutMe() {
           <p className="text-lg leading-8 text-muted">{paragraph}</p>
         </Reveal>
       ))}
-      <ul className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
-        {profile.highlights.map((highlight, index) => {
-          const Icon = highlightIcons[highlight.icon];
+      {profile.highlights.length > 0 && (
+        <ul className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
+          {profile.highlights.map((highlight, index) => {
+            const Icon = highlightIcons[highlight.icon];
 
-          return (
-            <li key={highlight.title}>
-              <Reveal delay={index * 0.1} className="border-t border-line pt-6">
-                <Icon className="h-6 w-6 text-visual" />
-                <h3 className="mt-4 font-display text-xl font-semibold">
-                  {highlight.title}
-                </h3>
-                <p className="mt-2 leading-7 text-muted">
-                  {highlight.description}
-                </p>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ul>
+            return (
+              <li key={highlight.title}>
+                <Reveal
+                  delay={index * 0.1}
+                  className="border-t border-line pt-6"
+                >
+                  <Icon className="h-6 w-6 text-visual" />
+                  <h3 className="mt-4 font-display text-xl font-semibold">
+                    {highlight.title}
+                  </h3>
+                  <p className="mt-2 leading-7 text-muted">
+                    {highlight.description}
+                  </p>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </Section>
   );
 }

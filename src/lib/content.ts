@@ -1,56 +1,75 @@
-import { localProjects, portfolioContent } from "@/src/data/content";
-import { getCollection, getItem } from "@/src/lib/api";
-import { TBlog, TPortfolioContent, TProject } from "@/src/types";
+import envConfig from "@/src/config/envConfig";
+import backup from "@/src/data/backup.json";
+import { TContent, TSectionId } from "@/src/types";
+import { cache } from "react";
 
-// The API returns only 10 items unless a limit is given.
-const LIST_QUERY = "sort=order&limit=100";
+/** Clearing this tag makes the website load the content again. */
+export const CONTENT_TAG = "content";
 
-const byOrder = <T extends { order: number }>(items: T[]) =>
-  [...items].sort((a, b) => a.order - b.order);
+export const backupContent = backup as TContent;
 
-export async function getPortfolioContent(): Promise<TPortfolioContent> {
-  const content = portfolioContent;
+const REVALIDATE_SECONDS = 120;
+const REQUEST_TIMEOUT_MS = 8000;
 
-  return {
-    ...content,
-    education: byOrder(content.education),
-    research: byOrder(content.research),
-    skillGroups: byOrder(content.skillGroups),
-    leadership: byOrder(content.leadership),
-    awards: byOrder(content.awards),
-    languages: byOrder(content.languages),
-  };
-}
+const fetchContent = async (): Promise<TContent> => {
+  if (!envConfig.baseAPI) throw new Error("NEXT_PUBLIC_BASE_API is not set");
 
-export async function getProjects(): Promise<TProject[]> {
-  const apiProjects =
-    (await getCollection<TProject>(`project?${LIST_QUERY}`)) ?? [];
-  const localIds = new Set(localProjects.map((project) => project._id));
+  const response = await fetch(`${envConfig.baseAPI}/content`, {
+    next: { revalidate: REVALIDATE_SECONDS, tags: [CONTENT_TAG] },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`The API responded ${response.status}`);
 
-  return byOrder([
-    ...localProjects,
-    ...apiProjects.filter((project) => !localIds.has(project._id)),
-  ]);
-}
+  const { data } = (await response.json()) as { data: TContent };
+  if (!data.profile) throw new Error("The database has no content yet");
+  return data;
+};
 
-export async function getProject(id: string): Promise<TProject | null> {
-  const projects = await getProjects();
+let lastContent: TContent | undefined;
 
-  return (
-    projects.find((project) => project._id === id) ??
-    getItem<TProject>(`project/${encodeURIComponent(id)}`)
-  );
-}
+/** All content of the website. One page asks the API only once. */
+export const getContent = cache(async (): Promise<TContent> => {
+  try {
+    lastContent = await fetchContent();
+    return lastContent;
+  } catch (error) {
+    console.error("The API failed:", error);
+    if (lastContent) return lastContent;
 
-export async function getBlogs(): Promise<TBlog[] | null> {
-  return getCollection<TBlog>(`blog?${LIST_QUERY}`);
-}
+    // On the live website, an error makes Next.js keep the last good page,
+    // which is newer than the backup.
+    const isLive =
+      process.env.NODE_ENV === "production" &&
+      process.env.NEXT_PHASE !== "phase-production-build";
+    if (isLive) throw error;
 
-export async function getBlog(id: string): Promise<TBlog | null> {
-  const blogs = await getBlogs();
+    console.error("Using the backup content instead.");
+    return backupContent;
+  }
+});
 
-  return (
-    blogs?.find((blog) => blog._id === id) ??
-    getItem<TBlog>(`blog/${encodeURIComponent(id)}`)
-  );
-}
+/** The sections that show a list, and where that list is. */
+const sectionLists = {
+  research: "research",
+  projects: "project",
+  skills: "skill-group",
+  experience: "experience",
+  education: "education",
+  awards: "award",
+  leadership: "leadership",
+  languages: "language",
+  blogs: "blog",
+} as const satisfies Partial<Record<TSectionId, keyof TContent>>;
+
+/** Leaves out hidden sections and those with an empty list. */
+export const getVisibleSections = (content: TContent) =>
+  content.sections.filter(({ id, isVisible }) => {
+    const list = sectionLists[id as keyof typeof sectionLists];
+    return isVisible && (!list || content[list].length > 0);
+  });
+
+/** The uploaded resume, or the PDF that comes with the website. */
+export const getResumeUrl = ({ profile }: TContent) =>
+  profile.resumeUpdatedAt
+    ? `/api/profile/resume?v=${Date.parse(profile.resumeUpdatedAt)}`
+    : "/resume.pdf";

@@ -1,27 +1,15 @@
-import { StaticImageData } from "next/image";
-import { ReactNode, SVGProps } from "react";
-
-export type IconSvgProps = SVGProps<SVGSVGElement> & {
-  size?: number;
-};
-
-export type TChildrenProps = {
-  children: ReactNode;
-  className?: string;
-};
-
-export type TClassName = {
-  className?: string;
-};
+export type TValueWithLabel = { value: string; label: string };
 
 export type TProfile = {
   name: string;
   headline: string;
-  /** Finishes the sentence "I build ..." */
+  /** "I build", followed by one of the phrases in `builds`. */
+  buildsLead: string;
   builds: string[];
   intro: string;
-  stats: { value: string; label: string }[];
-  photo: string | StaticImageData;
+  workButton: string;
+  resumeButton: string;
+  stats: TValueWithLabel[];
   about: string[];
   highlights: {
     icon: "frontend" | "backend" | "research";
@@ -29,49 +17,111 @@ export type TProfile = {
     description: string;
   }[];
   email: string;
-  phone: string;
-  location: string;
-  github: string;
-  linkedin: string;
-  resume: string;
-  researchLead: string;
-  projectsLead: string;
-  contactTitle: string;
-  contactText: string;
+  phone?: string;
+  location?: string;
+  github?: string;
+  linkedin?: string;
+  photo?: string;
+  /** Set once a resume is uploaded in the dashboard. */
+  resumeUpdatedAt?: string;
 };
 
-export type TSkillGroup = {
-  _id: string;
-  order: number;
+export type TSectionId =
+  | "stats"
+  | "about-me"
+  | "research"
+  | "projects"
+  | "skills"
+  | "experience"
+  | "education"
+  | "awards"
+  | "leadership"
+  | "languages"
+  | "blogs"
+  | "contact-me";
+
+export type TSection = {
+  id: TSectionId;
   title: string;
-  skills: { name: string; image?: string }[];
+  /** Empty when the section is not in the menu. */
+  menuLabel: string;
+  lead: string;
+  isVisible: boolean;
+};
+
+export type TProject = {
+  _id: string;
+  slug: string;
+  title: string;
+  overview: string;
+  description: string;
+  tech: string[];
+  image: string;
+  live: string;
+  githubClient: string;
+  githubServer?: string;
+};
+
+export type TBlog = {
+  _id: string;
+  slug: string;
+  title: string;
+  category: string;
+  overview: string;
+  description: string;
+  image: string;
+};
+
+/** Two input streams that are encoded, compared and judged. */
+export type TPipeline = {
+  streams: { signal: "visual" | "audio"; input: string; encoder: string }[];
+  encoderNote: string;
+  fusion: string;
+  fusionNote: string;
+  output: string;
+  outputNote: string;
 };
 
 export type TResearch = {
   _id: string;
-  order: number;
   label: string;
   title: string;
-  venue: string;
-  status: string;
+  venue?: string;
+  status?: string;
   period: string;
   points: string[];
-  metrics: { value: string; label: string }[];
-  /** Two input streams that are encoded, compared and judged. */
-  pipeline?: {
-    streams: { signal: "visual" | "audio"; input: string; encoder: string }[];
-    encoderNote: string;
-    fusion: string;
-    fusionNote: string;
-    output: string;
-    outputNote: string;
-  };
+  metrics: TValueWithLabel[];
+  pipeline?: TPipeline | null;
   tech: string[];
+};
+
+export type TSkillGroup = {
+  _id: string;
+  title: string;
+  skills: { name: string; image?: string }[];
+};
+
+export type TEducation = {
+  _id: string;
+  course: string;
+  institution: string;
+  period: string;
+  result?: string;
+  details?: string;
+};
+
+export type TExperience = {
+  _id: string;
+  designation: string;
+  company: string;
+  period: string;
+  location?: string;
+  description?: string;
+  technologies?: string[];
 };
 
 export type TActivity = {
   _id: string;
-  order: number;
   title: string;
   organization: string;
   period: string;
@@ -82,91 +132,27 @@ export type TActivity = {
 
 export type TLanguage = {
   _id: string;
-  order: number;
   name: string;
   level: string;
 };
 
-export type TProject = {
-  _id: string;
-  order: number;
-  title: string;
-  overview: string;
-  description: string;
-  tech: string[];
-  image: string | StaticImageData;
-  live: string;
-  githubClient: string;
-  githubServer?: string;
-};
-
-export type TBlog = {
-  _id: string;
-  order: number;
-  title: string;
-  category: string;
-  overview: string;
-  description: string;
-  image: string;
-  isDeleted: boolean;
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type TMetaData = {
-  limit: number;
-  page: number;
-  skip: number;
-  totalData: number;
-  totalPage: number;
-};
-
-export type TReturnWithMetaData<T> = {
-  success: boolean;
-  message: string;
-  data: {
-    data: T;
-    meta: TMetaData;
-  };
-};
-
-export type TReturnData<T> = {
-  success: boolean;
-  message: string;
-  data: T;
-};
-
-export type TEducation = {
-  _id: string;
-  order: number;
-  course: string;
-  institution: string;
-  period: string;
-  result?: string;
-  details?: string;
-};
-
-export type TPortfolioContent = {
+/** Everything the website shows, as the API sends it. */
+export type TContent = {
   profile: TProfile;
-  education: TEducation[];
+  sections: TSection[];
+  project: TProject[];
+  blog: TBlog[];
   research: TResearch[];
-  skillGroups: TSkillGroup[];
+  "skill-group": TSkillGroup[];
+  education: TEducation[];
+  experience: TExperience[];
+  award: TActivity[];
   leadership: TActivity[];
-  awards: TActivity[];
-  languages: TLanguage[];
+  language: TLanguage[];
 };
 
-export type TExperience = {
-  _id: string;
-  order: number;
-  company: string;
-  designation: string;
-  description?: string;
-  location?: string;
-  technologies?: string[];
-  startDate: string;
-  endDate?: string | null;
-  isDeleted: boolean;
-  createdAt: string;
-  updatedAt: string;
+/** What every homepage section receives. */
+export type TSectionProps = {
+  section: TSection;
+  content: TContent;
 };

@@ -11,7 +11,7 @@ export default function ThemeToggle() {
   const toggle = (event: MouseEvent<HTMLButtonElement>) => {
     const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
     const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (!("startViewTransition" in document) || reducedMotion) {
@@ -25,7 +25,7 @@ export default function ThemeToggle() {
     const y = box.top + box.height / 2;
     const radius = Math.hypot(
       Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
+      Math.max(y, window.innerHeight - y),
     );
 
     document
@@ -42,7 +42,7 @@ export default function ThemeToggle() {
             duration: 700,
             easing: "cubic-bezier(0.7, 0, 0.2, 1)",
             pseudoElement: "::view-transition-new(root)",
-          }
+          },
         );
       })
       .catch(() => {

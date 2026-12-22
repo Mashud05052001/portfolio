@@ -26,7 +26,7 @@ export default function ProjectCard({
       <div className="flex flex-1 flex-col p-5">
         <Heading className="font-display text-xl font-semibold">
           <Link
-            href={`/projects/${project._id}`}
+            href={`/projects/${project.slug}`}
             className="transition-colors hover:text-visual"
           >
             {project.title}

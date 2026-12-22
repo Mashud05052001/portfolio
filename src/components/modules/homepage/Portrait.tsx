@@ -1,12 +1,6 @@
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 
-export default function Portrait({
-  src,
-  alt,
-}: {
-  src: string | StaticImageData;
-  alt: string;
-}) {
+export default function Portrait({ src, alt }: { src: string; alt: string }) {
   return (
     // The photo's white background takes on the panel colour.
     <div

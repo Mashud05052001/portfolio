@@ -210,7 +210,7 @@
   @apply text-fg;
 }
 
-.article-content > div > :first-child {
+.article-content > :first-child {
   margin-top: 0;
 }
 
@@ -218,7 +218,8 @@
   @apply mb-4;
 }
 
-.article-content p:has(> br:only-child) {
+/* Not in the editor: there, an empty paragraph is where the next text goes. */
+.article-content:not([contenteditable]) p:is(:empty, :has(> br:only-child)) {
   display: none;
 }
 
@@ -228,6 +229,18 @@
 
 .article-content ol {
   @apply my-4 list-decimal space-y-1 pl-5;
+}
+
+.article-content li > p {
+  @apply mb-0;
+}
+
+.article-content blockquote {
+  @apply my-6 border-l-2 border-visual pl-5 italic;
+}
+
+.article-content pre {
+  @apply my-6 overflow-x-auto rounded-xl border border-line bg-surface p-4 text-sm leading-6 text-fg;
 }
 
 .article-content a {
