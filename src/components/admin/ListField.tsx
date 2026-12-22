@@ -23,14 +23,17 @@ export default function ListField({
 
   return (
     <>
-      <ul className="space-y-4">
+      <ul className="space-y-2">
         {items.map((item, index) => {
           const name = `${field.itemLabel} ${index + 1}`;
 
           return (
-            <li key={index} className="rounded-2xl border border-line p-4">
-              <div className="mb-3 flex min-h-11 items-center">
-                <p className="mr-auto text-sm font-semibold text-muted">
+            <li
+              key={index}
+              className="rounded-lg border border-line p-2.5 sm:flex sm:flex-row-reverse sm:gap-2"
+            >
+              <div className="flex items-center sm:mt-6 sm:self-start">
+                <p className="mr-auto text-sm font-semibold text-muted sm:sr-only">
                   {name}
                 </p>
                 <MoveButtons
@@ -52,7 +55,7 @@ export default function ListField({
                   </button>
                 )}
               </div>
-              <div className="grid items-end gap-4 sm:grid-cols-2 [&>:has(textarea)]:col-span-full">
+              <div className="field-grid min-w-0 flex-1">
                 <FormFields
                   fields={field.fields}
                   path={`${path}.${index}`}
@@ -74,7 +77,7 @@ export default function ListField({
       {!isFixed && (
         <button
           type="button"
-          className="secondary-action mt-4 !h-11"
+          className="secondary-action mt-2"
           onClick={() => onChange([...items, toFormValues(field.fields)])}
         >
           <Plus className="h-4 w-4" />

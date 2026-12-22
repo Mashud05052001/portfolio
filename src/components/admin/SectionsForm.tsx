@@ -41,7 +41,7 @@ function SectionList({ sections }: { sections: TSection[] }) {
 
   return (
     <form ref={form.formRef} onSubmit={form.submit(save)} noValidate>
-      <ul className="space-y-3">
+      <ul className="border-b border-line">
         {form.values.map((section, index) => {
           const name = sectionNames[section.id];
           const hasError = Object.keys(form.errors).some((path) =>
@@ -49,17 +49,14 @@ function SectionList({ sections }: { sections: TSection[] }) {
           );
 
           return (
-            <li
-              key={section.id}
-              className="rounded-2xl border border-line px-4 py-2"
-            >
+            <li key={section.id} className="border-t border-line py-0.5">
               <div className="flex items-center">
-                <h2 className="mr-auto font-semibold">{name}</h2>
-                <label className="flex min-h-11 items-center gap-2 px-3 text-sm">
+                <h2 className="mr-auto text-sm font-semibold">{name}</h2>
+                <label className="flex min-h-9 items-center gap-2 px-3 text-sm">
                   <input
                     type="checkbox"
                     aria-label={`Show ${name}`}
-                    className="h-5 w-5 accent-audio"
+                    className="h-4 w-4 accent-audio"
                     checked={section.isVisible}
                     onChange={(event) =>
                       change(index, { isVisible: event.target.checked })
@@ -78,11 +75,11 @@ function SectionList({ sections }: { sections: TSection[] }) {
               </div>
               {section.id !== "stats" && (
                 <details open={hasError}>
-                  <summary className="cursor-pointer py-2 text-sm text-muted hover:text-fg">
+                  <summary className="cursor-pointer pb-1.5 text-xs text-muted hover:text-fg">
                     Title and text
                     <span className="sr-only"> of {name}</span>
                   </summary>
-                  <div className="space-y-4 pb-3 pt-2">
+                  <div className="field-grid pb-3 pt-1">
                     <FormField
                       field={{ name: "title", label: "Title", type: "text" }}
                       path={`${index}.title`}
@@ -142,8 +139,8 @@ export default function SectionsForm() {
 
   return (
     <>
-      <h1 className="font-display text-4xl font-bold">Page sections</h1>
-      <p className="mb-6 mt-2 text-muted">
+      <h1 className="font-display text-2xl font-bold">Page sections</h1>
+      <p className="mb-4 mt-1 text-sm text-muted">
         The order here is the order on the homepage. A section without any
         content stays hidden.
       </p>

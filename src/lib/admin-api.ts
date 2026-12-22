@@ -20,10 +20,14 @@ export const getErrorMessage = (error: unknown) =>
     ? error.message
     : "Something went wrong. Try again.";
 
-// The access token stays in memory only. After a reload, the login cookie,
-// which no script can read, is exchanged for a new one.
+type TSession = { accessToken: string; secondsLeft: number };
+
+// The access token stays in memory only and works for one minute. The login
+// cookie, which no script can read, gives a new one until the hour is over.
+const RENEW_AFTER_MS = 50 * 1000;
 let accessToken = "";
-let refreshing: Promise<boolean> | undefined;
+let renewAt = 0;
+let refreshing: Promise<number | null> | undefined;
 let notifySessionEnd = () => {};
 
 export const onSessionEnd = (callback: () => void) => {
@@ -63,15 +67,22 @@ const send = async <T>(
   return result.data;
 };
 
-/** Returns false when there is no session, and throws when the server is down. */
+/** Keeps the new token and returns the time at which the session ends. */
+const startSession = (session: TSession) => {
+  accessToken = session.accessToken;
+  renewAt = Date.now() + RENEW_AFTER_MS;
+  return Date.now() + session.secondsLeft * 1000;
+};
+
+/**
+ * Returns the time at which the session ends, or null when there is none.
+ * Throws when the server is down.
+ */
 export const refreshSession = () => {
-  refreshing ??= send<string>("POST", "auth/refresh-token")
-    .then((token) => {
-      accessToken = token;
-      return true;
-    })
+  refreshing ??= send<TSession>("POST", "auth/refresh-token")
+    .then(startSession)
     .catch((error: ApiError) => {
-      if (error.status === 401) return false;
+      if (error.status === 401) return null;
       throw error;
     })
     .finally(() => {
@@ -80,33 +91,46 @@ export const refreshSession = () => {
   return refreshing;
 };
 
-/** Sends a request as the admin, and renews an expired token on the way. */
+const renewToken = async () => {
+  if (await refreshSession()) return;
+
+  notifySessionEnd();
+  throw new ApiError("Your login has ended. Log in again.", 401);
+};
+
+const getFreshToken = async () => {
+  if (Date.now() >= renewAt) await renewToken();
+  return accessToken;
+};
+
+/** Sends a request as the admin, and renews an old token on the way. */
 export const api = async <T>(
   method: TMethod,
   path: string,
   body?: unknown,
 ): Promise<T> => {
+  await getFreshToken();
   try {
     return await send<T>(method, path, body);
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 401) throw error;
-    if (await refreshSession()) return send<T>(method, path, body);
-
-    notifySessionEnd();
-    throw error;
+    await renewToken();
+    return send<T>(method, path, body);
   }
 };
 
-export const login = async (email: string, password: string) => {
-  accessToken = await send<string>("POST", "auth/login", { email, password });
-};
+/** Returns the time at which the session ends. */
+export const login = async (email: string, password: string) =>
+  startSession(await send<TSession>("POST", "auth/login", { email, password }));
 
 /** Shows a saved change on the website at once. */
 export const publish = async (
   message: string,
   action?: { label: string; onClick: () => void },
 ) => {
-  const isRefreshed = await refreshWebsite(accessToken).catch(() => false);
+  const isRefreshed = await getFreshToken()
+    .then(refreshWebsite)
+    .catch(() => false);
   // Prepares the new homepage now, so the next visitor doesn't wait for it.
   if (isRefreshed) fetch("/").catch(() => {});
 

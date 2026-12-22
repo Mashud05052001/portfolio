@@ -9,7 +9,8 @@ export type TSendResult = "sent" | "failed" | "not-configured";
 /** Emails a contact form message to the portfolio owner. */
 export async function sendMessage(data: unknown): Promise<TSendResult> {
   const user = process.env.CONTACT_EMAIL_USER;
-  const pass = process.env.CONTACT_EMAIL_APP_PASSWORD;
+  // Google shows the password in groups of four, but the spaces are not part of it.
+  const pass = process.env.CONTACT_EMAIL_APP_PASSWORD?.replace(/\s/g, "");
   if (!user || !pass) return "not-configured";
 
   const parsed = contactMeEmailSchema.safeParse(data);

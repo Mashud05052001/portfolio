@@ -7,7 +7,7 @@ type TProps = {
 /** Stays at the bottom of the screen, so saving never needs scrolling. */
 export default function SaveBar({ text, isDirty, isSaving }: TProps) {
   return (
-    <div className="sticky bottom-0 z-10 -mx-1 mt-8 flex items-center gap-4 border-t border-line bg-bg px-1 py-4">
+    <div className="sticky bottom-0 z-10 wide -mx-1 mt-2 flex items-center gap-3 border-t border-line bg-bg px-1 py-2.5">
       <button
         type="submit"
         className="primary-action disabled:opacity-60"

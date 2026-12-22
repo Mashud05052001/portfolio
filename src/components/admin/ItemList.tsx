@@ -1,6 +1,10 @@
 "use client";
 
-import { contentForms, TValues } from "@/src/config/admin-forms";
+import {
+  contentForms,
+  DASHBOARD_PATH,
+  TValues,
+} from "@/src/config/admin-forms";
 import { api, getErrorMessage, publish, useApi } from "@/src/lib/admin-api";
 import { moveItem } from "@/src/lib/form-values";
 import { useUnsavedWarning } from "@/src/lib/use-admin-form";
@@ -71,9 +75,9 @@ export default function ItemList({ type }: { type: string }) {
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-4xl font-bold">{plural}</h1>
-        <Link href={`/admin/${type}/new`} className="primary-action">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-2xl font-bold">{plural}</h1>
+        <Link href={`${DASHBOARD_PATH}/${type}/new`} className="primary-action">
           <Plus className="h-4 w-4" />
           Add {singular}
         </Link>
@@ -90,17 +94,17 @@ export default function ItemList({ type }: { type: string }) {
           {items.map((item, index) => (
             <li
               key={item._id}
-              className="flex items-center border-t border-line py-3"
+              className="flex items-center border-t border-line py-1.5"
             >
               <Link
-                href={`/admin/${type}/${item._id}`}
-                className="group mr-auto min-w-0 py-1 pr-3"
+                href={`${DASHBOARD_PATH}/${type}/${item._id}`}
+                className="group mr-auto min-w-0 flex-1 py-0.5 pr-3"
               >
-                <span className="block font-semibold group-hover:text-visual">
+                <span className="block text-sm font-semibold group-hover:text-visual">
                   {getTitle(item)}
                 </span>
                 {detailField && (
-                  <span className="block truncate text-sm text-muted">
+                  <span className="block truncate text-xs text-muted">
                     {String(item[detailField])}
                   </span>
                 )}
@@ -126,7 +130,7 @@ export default function ItemList({ type }: { type: string }) {
       )}
 
       {isMoved && (
-        <div className="sticky bottom-0 mt-4 flex flex-wrap items-center gap-3 border-t border-line bg-bg py-4">
+        <div className="sticky bottom-0 mt-3 flex flex-wrap items-center gap-2 border-t border-line bg-bg py-2.5">
           <button
             type="button"
             className="primary-action disabled:opacity-60"
@@ -147,7 +151,7 @@ export default function ItemList({ type }: { type: string }) {
       )}
 
       {deleted.data && deleted.data.data.length > 0 && (
-        <details className="mt-12">
+        <details className="mt-6 text-sm">
           <summary className="cursor-pointer text-muted hover:text-fg">
             Deleted ({deleted.data.data.length})
           </summary>
@@ -155,13 +159,13 @@ export default function ItemList({ type }: { type: string }) {
             {deleted.data.data.map((item) => (
               <li
                 key={item._id}
-                className="flex items-center justify-between gap-4 border-t border-line py-3"
+                className="flex items-center justify-between gap-4 border-t border-line py-1.5"
               >
                 <span className="min-w-0 truncate">{getTitle(item)}</span>
                 <button
                   type="button"
                   aria-label={`Restore ${getTitle(item)}`}
-                  className="secondary-action !h-10 !px-4"
+                  className="secondary-action"
                   disabled={isBusy || isMoved}
                   onClick={() => restore(item)}
                 >

@@ -1,6 +1,6 @@
 "use client";
 
-import { contentForms } from "@/src/config/admin-forms";
+import { contentForms, DASHBOARD_PATH } from "@/src/config/admin-forms";
 import {
   api,
   ApiError,
@@ -18,12 +18,13 @@ import Logo from "../shared/Logo";
 import ThemeToggle from "../shared/ThemeToggle";
 import LoadState from "./LoadState";
 import LoginForm from "./LoginForm";
+import SessionTimer from "./SessionTimer";
 
 const navItems = [
-  { href: "/admin", label: "Profile" },
-  { href: "/admin/sections", label: "Page sections" },
+  { href: DASHBOARD_PATH, label: "Profile" },
+  { href: `${DASHBOARD_PATH}/sections`, label: "Page sections" },
   ...Object.entries(contentForms).map(([type, { plural }]) => ({
-    href: `/admin/${type}`,
+    href: `${DASHBOARD_PATH}/${type}`,
     label: plural,
   })),
 ];
@@ -33,22 +34,31 @@ type TSession = "checking" | "loggedOut" | "loggedIn" | "ended";
 
 export default function AdminShell({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<TSession>("checking");
+  const [endsAt, setEndsAt] = useState(0);
   const [error, setError] = useState<ApiError>();
   const pathname = usePathname();
+
+  const start = (end: number) => {
+    setEndsAt(end);
+    setSession("loggedIn");
+  };
+  const end = useCallback(() => setSession("ended"), []);
 
   const checkSession = useCallback(async () => {
     setError(undefined);
     try {
-      setSession((await refreshSession()) ? "loggedIn" : "loggedOut");
+      const end = await refreshSession();
+      if (end) start(end);
+      else setSession("loggedOut");
     } catch (failure) {
       setError(failure as ApiError);
     }
   }, []);
 
   useEffect(() => {
-    onSessionEnd(() => setSession("ended"));
+    onSessionEnd(end);
     checkSession();
-  }, [checkSession]);
+  }, [checkSession, end]);
 
   const logOut = async () => {
     try {
@@ -60,42 +70,49 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         return;
       }
     }
-    window.location.assign("/admin");
+    window.location.assign(DASHBOARD_PATH);
   };
 
   if (session === "checking") {
     return (
-      <main className="section-container py-16">
+      <main className="dashboard section-container py-6">
         <LoadState error={error} onRetry={checkSession} />
       </main>
     );
   }
   if (session === "loggedOut") {
-    return <LoginForm onLogin={() => setSession("loggedIn")} />;
+    return <LoginForm onLogin={start} />;
   }
 
   return (
     <>
       {session === "ended" && (
         <LoginForm
-          note="Your session has ended. Log in again to continue. What you typed is still there."
-          onLogin={() => setSession("loggedIn")}
+          note="Your login has ended. Log in again to continue. What you typed is still there."
+          onLogin={start}
         />
       )}
       {/* Stays in place while hidden, so unsaved text is not lost. */}
-      <div hidden={session === "ended"}>
+      <div hidden={session === "ended"} className="dashboard">
         <header className="border-b border-line">
-          <div className="section-container flex h-[72px] items-center gap-1">
-            <Link href="/admin" aria-label="Dashboard" className="mr-auto">
-              <Logo className="h-6 w-auto" />
+          <div className="section-container flex h-14 items-center gap-1">
+            <Link
+              href={DASHBOARD_PATH}
+              aria-label="Dashboard"
+              className="mr-auto"
+            >
+              <Logo className="h-5 w-auto" />
             </Link>
+            {session === "loggedIn" && (
+              <SessionTimer endsAt={endsAt} onEnd={end} />
+            )}
             <ThemeToggle />
             <a
               href="/"
               target="_blank"
               rel="noreferrer"
               aria-label="View website"
-              className="icon-link sm:w-auto sm:gap-2 sm:px-4 sm:text-sm sm:font-semibold"
+              className="icon-link sm:w-auto sm:gap-2 sm:px-3 sm:text-sm sm:font-semibold"
             >
               <ExternalLink className="h-4 w-4" />
               <span className="hidden sm:inline">View website</span>
@@ -104,20 +121,20 @@ export default function AdminShell({ children }: { children: ReactNode }) {
               type="button"
               aria-label="Log out"
               onClick={logOut}
-              className="icon-link sm:w-auto sm:gap-2 sm:px-4 sm:text-sm sm:font-semibold"
+              className="icon-link sm:w-auto sm:gap-2 sm:px-3 sm:text-sm sm:font-semibold"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Log out</span>
             </button>
           </div>
         </header>
-        <div className="section-container grid gap-8 py-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-10">
+        <div className="section-container grid gap-5 py-4 lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-8 lg:py-6">
           <nav aria-label="Dashboard">
-            <ul className="flex flex-wrap gap-1 lg:sticky lg:top-6 lg:flex-col">
+            <ul className="flex flex-wrap gap-0.5 lg:sticky lg:top-6 lg:flex-col">
               {navItems.map(({ href, label }) => {
                 const isActive =
                   pathname === href ||
-                  (href !== "/admin" && pathname.startsWith(`${href}/`));
+                  (href !== DASHBOARD_PATH && pathname.startsWith(`${href}/`));
 
                 return (
                   <li key={href}>
@@ -125,7 +142,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
                       href={href}
                       aria-current={isActive ? "page" : undefined}
                       className={clsx(
-                        "block rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                        "block rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors",
                         isActive
                           ? "bg-fg text-bg"
                           : "text-muted hover:bg-surface hover:text-fg",
@@ -138,7 +155,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
               })}
             </ul>
           </nav>
-          <main className="min-w-0 max-w-3xl">{children}</main>
+          <main className="min-w-0">{children}</main>
         </div>
       </div>
     </>

@@ -202,10 +202,7 @@ export default function RichTextField({
             title={name}
             aria-label={name}
             aria-pressed={Boolean(isActive)}
-            className={clsx(
-              "icon-link !h-10 !w-10",
-              isActive && "!text-visual",
-            )}
+            className={clsx("icon-link", isActive && "!text-visual")}
             onClick={onClick}
           >
             <Icon className="h-4 w-4" />
@@ -216,7 +213,7 @@ export default function RichTextField({
           title="Undo"
           aria-label="Undo"
           disabled={!active.canUndo}
-          className="icon-link !h-10 !w-10 disabled:opacity-30"
+          className="icon-link disabled:opacity-30"
           onClick={() => run().undo().run()}
         >
           <Undo2 className="h-4 w-4" />
@@ -226,7 +223,7 @@ export default function RichTextField({
           title="Redo"
           aria-label="Redo"
           disabled={!active.canRedo}
-          className="icon-link !h-10 !w-10 disabled:opacity-30"
+          className="icon-link disabled:opacity-30"
           onClick={() => run().redo().run()}
         >
           <Redo2 className="h-4 w-4" />
@@ -240,16 +237,12 @@ export default function RichTextField({
             type="url"
             aria-label="Link address"
             placeholder="https://"
-            className="field !py-2"
+            className="field"
             value={link}
             onChange={(event) => setLink(event.target.value)}
             onKeyDown={onLinkKeyDown}
           />
-          <button
-            type="button"
-            className="secondary-action !h-11 !px-4"
-            onClick={saveLink}
-          >
+          <button type="button" className="secondary-action" onClick={saveLink}>
             {link.trim() || !active.link ? "Add link" : "Remove link"}
           </button>
         </div>

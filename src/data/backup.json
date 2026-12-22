@@ -143,7 +143,7 @@
   ],
   "project": [
     {
-      "_id": "6b2a9c068a19ee2274cd0dd6",
+      "_id": "6b2ac6b018ef5ea59204c71e",
       "title": "TuitionBD",
       "overview": "A two-sided tuition marketplace connecting families and tutors across Bangladesh through tuition posts, competitive bidding and tutor profiles.",
       "description": "<h2>Features</h2>\n<ul>\n  <li><strong>Tuition posts</strong>: Guardians post the subject, schedule, location and budget they need.</li>\n  <li><strong>Competitive bidding</strong>: Tutors browse open tuitions and send a bid with their rate and a message.</li>\n  <li><strong>Tutor profiles</strong>: Guardians compare verified tutors, then shortlist, accept or decline bids.</li>\n  <li><strong>Direct messaging</strong>: Both sides talk and get notifications inside the app.</li>\n  <li><strong>Google sign-in</strong>: One login for both guardians and tutors.</li>\n</ul>\n<h2>How it is built</h2>\n<p>A React and TypeScript frontend backed by a FastAPI service and a PostgreSQL database.</p>",
@@ -160,7 +160,7 @@
       "order": 1
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0dd7",
+      "_id": "6b2ac6b018ef5ea59204c71f",
       "title": "Plant Pals",
       "overview": "A full stack gardening community platform with user profiles, post sharing, voting, commenting and follow functionality.",
       "description": "<p><strong>Plant Pals</strong> is a social platform where gardening enthusiasts share their experiences, tips and expertise.</p>\n<h2>Features</h2>\n<ul>\n  <li><strong>Community</strong>: User profiles, post sharing, voting, commenting and following.</li>\n  <li><strong>Premium posts</strong>: Post promotion and subscription-based content, paid through the Aamarpay payment gateway.</li>\n</ul>",
@@ -180,7 +180,7 @@
       "order": 2
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0dd8",
+      "_id": "6b2ac6b118ef5ea59204c720",
       "title": "QMeet",
       "overview": "A sleek, modern platform for seamless room bookings. Effortlessly select rooms, reserve time slots, and secure your bookings with an intuitive, user-friendly interface.",
       "description": "<h2>Features</h2><ul><li><strong>Intuitive Navigation</strong>: Effortlessly explore and book rooms with ease.</li><li><strong>Room Selection</strong>: Browse available meeting rooms with detailed information on each room's capacity, price, and amenities.</li><li><strong>Date &amp; Time Scheduling</strong>: Select and book specific time slots for your meetings.</li><li><strong>Booking Summary</strong>: Review booking details before finalizing.</li><li><strong>Secure Booking Confirmation</strong>: Confirm your bookings securely.</li><li><strong>User-Friendly Interface</strong>: Easy-to-use design for both desktop and mobile devices.</li><li><strong>Testimonials &amp; Team Section</strong>: View customer testimonials and meet the team behind QMeet.</li><li><strong>Payment Options</strong>: Aamarpay payment option available for secure payment.</li></ul>",
@@ -198,7 +198,7 @@
       "order": 3
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0dd9",
+      "_id": "6b2ac6b118ef5ea59204c721",
       "title": "KeyMach",
       "overview": "A modern e-commerce website for mechanical keyboard enthusiasts. It provides a user-friendly interface for browsing products, managing carts, and completing secure purchases.",
       "description": "<h2>Features</h2><ul><li>Intuitive Navigation: Explore a wide variety of mechanical keyboards with ease.</li><li>Browse Products: Navigate to the products page to explore available mechanical keyboards.</li><li>Search &amp; Filtering: Find specific products by price or other criteria.</li><li>Product Details: View detailed information about each keyboard.</li><li>Cart Management: Add, remove, and manage items in your shopping cart.</li><li>Secure Checkout: Complete your purchase securely using Stripe &amp; also COD payment method available.</li><li>Responsive Design: Enjoy a seamless experience across all devices.</li></ul>",
@@ -218,7 +218,7 @@
   ],
   "blog": [
     {
-      "_id": "6b2a9c068a19ee2274cd0dda",
+      "_id": "6b2ac6b218ef5ea59204c722",
       "title": "Do the face and the voice belong together?",
       "category": "Research",
       "overview": "How TRICON-AV, my thesis model, looks for audio-visual deepfakes by comparing what a video shows with what it says.",
@@ -228,7 +228,7 @@
       "order": 1
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0ddb",
+      "_id": "6b2ac6b318ef5ea59204c723",
       "title": "Making an app feel fast when its server is asleep",
       "category": "Web Development",
       "overview": "Four small decisions in the TuitionBD frontend that hide a slow first request, without adding a data-fetching library.",
@@ -238,7 +238,7 @@
       "order": 2
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0ddc",
+      "_id": "6b2ac6b318ef5ea59204c724",
       "title": "Unlocking the Power of TypeScript",
       "category": "Web Development",
       "overview": "What TypeScript adds to JavaScript, the features worth learning first, and where it helps most.",
@@ -250,7 +250,7 @@
   ],
   "research": [
     {
-      "_id": "6b2a9c068a19ee2274cd0ddd",
+      "_id": "6b2ac6b418ef5ea59204c725",
       "label": "B.Sc. Thesis",
       "title": "TRICON-AV: Tri-Level Consistency Modeling for Audio-Visual Deepfake Detection",
       "venue": "29th International Conference on Computer and Information Technology (ICCIT 2026)",
@@ -304,7 +304,7 @@
   ],
   "skill-group": [
     {
-      "_id": "6b2a9c068a19ee2274cd0dde",
+      "_id": "6b2ac6b418ef5ea59204c726",
       "title": "Programming Languages",
       "skills": [
         {
@@ -335,7 +335,7 @@
       "order": 1
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0ddf",
+      "_id": "6b2ac6b518ef5ea59204c727",
       "title": "AI & Machine Learning",
       "skills": [
         {
@@ -361,7 +361,7 @@
       "order": 2
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0de0",
+      "_id": "6b2ac6b518ef5ea59204c728",
       "title": "Frontend",
       "skills": [
         {
@@ -404,7 +404,7 @@
       "order": 3
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0de1",
+      "_id": "6b2ac6b518ef5ea59204c729",
       "title": "Backend & APIs",
       "skills": [
         {
@@ -433,7 +433,7 @@
       "order": 4
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0de2",
+      "_id": "6b2ac6b518ef5ea59204c72a",
       "title": "Databases",
       "skills": [
         {
@@ -451,7 +451,7 @@
       "order": 5
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0de3",
+      "_id": "6b2ac6b618ef5ea59204c72b",
       "title": "Libraries & Tools",
       "skills": [
         {
@@ -497,7 +497,7 @@
       "order": 6
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0de4",
+      "_id": "6b2ac6b618ef5ea59204c72c",
       "title": "Core CS",
       "skills": [
         {
@@ -515,7 +515,7 @@
   ],
   "education": [
     {
-      "_id": "6b2a9c068a19ee2274cd0de5",
+      "_id": "6b2ac6b618ef5ea59204c72d",
       "course": "B.Sc. in Computer Science & Engineering",
       "institution": "Sylhet Engineering College",
       "period": "2022 - 2026",
@@ -524,7 +524,7 @@
       "order": 1
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0de6",
+      "_id": "6b2ac6b718ef5ea59204c72e",
       "course": "Higher Secondary Certificate",
       "institution": "Murari Chand College, Sylhet",
       "period": "2020",
@@ -533,7 +533,7 @@
       "order": 2
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0de7",
+      "_id": "6b2ac6b718ef5ea59204c72f",
       "course": "Secondary School Certificate",
       "institution": "Sylhet Government Pilot High School",
       "period": "2018",
@@ -545,7 +545,7 @@
   "experience": [],
   "award": [
     {
-      "_id": "6b2a9c068a19ee2274cd0de8",
+      "_id": "6b2ac6b818ef5ea59204c730",
       "title": "Inter-University Programming Contest",
       "organization": "SUST CSE Carnival 2026",
       "period": "12 Jul 2026",
@@ -554,7 +554,7 @@
       "order": 1
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0de9",
+      "_id": "6b2ac6b818ef5ea59204c731",
       "title": "Intra-University Idea Presentation",
       "organization": "SEC CSE Fest 2022",
       "period": "24 Aug 2022",
@@ -565,7 +565,7 @@
   ],
   "leadership": [
     {
-      "_id": "6b2a9c068a19ee2274cd0dea",
+      "_id": "6b2ac6b918ef5ea59204c732",
       "title": "Lab Coordinator, Executive Committee",
       "organization": "CSE Research Club, Sylhet Engineering College",
       "period": "2025 - 2026",
@@ -573,7 +573,7 @@
       "order": 1
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0deb",
+      "_id": "6b2ac6b918ef5ea59204c733",
       "title": "Workshop Maintenance, Steering Committee",
       "organization": "SEC Programming Club",
       "period": "2025 - 2026",
@@ -583,25 +583,25 @@
   ],
   "language": [
     {
-      "_id": "6b2a9c068a19ee2274cd0dec",
+      "_id": "6b2ac6b918ef5ea59204c734",
       "name": "Bangla",
       "level": "Native",
       "order": 1
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0ded",
+      "_id": "6b2ac6ba18ef5ea59204c735",
       "name": "Hindi",
       "level": "Comfortable",
       "order": 2
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0dee",
+      "_id": "6b2ac6ba18ef5ea59204c736",
       "name": "Sylheti",
       "level": "Native",
       "order": 3
     },
     {
-      "_id": "6b2a9c068a19ee2274cd0def",
+      "_id": "6b2ac6ba18ef5ea59204c737",
       "name": "English",
       "level": "IELTS Academic 6.5, B2 (November 2026)",
       "order": 4

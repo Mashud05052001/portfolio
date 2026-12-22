@@ -35,20 +35,20 @@ function ProfileFiles({ profile }: { profile: Partial<TProfile> }) {
   };
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      <section className="flex gap-4 rounded-2xl border border-line p-4">
+    <div className="grid gap-3 sm:grid-cols-2">
+      <section className="flex gap-3 rounded-xl border border-line p-3">
         {files.photo && (
           <Image
             src={files.photo}
             alt="Your current photo"
-            width={96}
-            height={120}
-            className="h-[120px] w-24 shrink-0 rounded-xl bg-white object-cover object-top"
+            width={72}
+            height={90}
+            className="h-[90px] w-[72px] shrink-0 rounded-lg bg-white object-cover object-top"
           />
         )}
         <div>
-          <h2 className="mb-1 font-semibold">Photo</h2>
-          <p className="mb-3 text-sm text-muted">
+          <h2 className="text-sm font-semibold">Photo</h2>
+          <p className="mb-2 text-sm text-muted">
             Best upright, with a white background.
           </p>
           <FileButton
@@ -59,9 +59,9 @@ function ProfileFiles({ profile }: { profile: Partial<TProfile> }) {
           />
         </div>
       </section>
-      <section className="rounded-2xl border border-line p-4">
-        <h2 className="mb-1 font-semibold">Resume</h2>
-        <p className="mb-3 text-sm text-muted">
+      <section className="rounded-xl border border-line p-3">
+        <h2 className="text-sm font-semibold">Resume</h2>
+        <p className="mb-2 text-sm text-muted">
           A PDF.{" "}
           <a
             href={
@@ -99,11 +99,14 @@ function ProfileText({ profile }: { profile: Partial<TProfile> }) {
   return (
     <form ref={form.formRef} onSubmit={form.submit(save)} noValidate>
       {profileForm.map((group) => (
-        <section key={group.title} className="mt-10">
-          <h2 className="mb-5 font-display text-2xl font-semibold">
+        <section
+          key={group.title}
+          className="mt-3 rounded-xl border border-line p-3"
+        >
+          <h2 className="mb-3 font-display text-lg font-semibold">
             {group.title}
           </h2>
-          <div className="space-y-5">
+          <div className="field-grid">
             <FormFields
               fields={group.fields}
               values={form.values}
@@ -129,7 +132,7 @@ export default function ProfileForm() {
 
   return (
     <>
-      <h1 className="mb-6 font-display text-4xl font-bold">Profile</h1>
+      <h1 className="mb-4 font-display text-2xl font-bold">Profile</h1>
       {profile ? (
         <>
           <ProfileFiles profile={profile} />

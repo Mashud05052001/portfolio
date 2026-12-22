@@ -14,7 +14,7 @@ type TProps = {
 
 export default function FileButton({ text, accept, isBusy, onSelect }: TProps) {
   return (
-    <label className="secondary-action !h-11 cursor-pointer focus-within:border-audio">
+    <label className="secondary-action cursor-pointer focus-within:border-audio">
       <Upload className="h-4 w-4" />
       {isBusy ? "Uploading…" : text}
       <input

@@ -1,3 +1,6 @@
+/** The address of the dashboard. Its folder in `src/app` has the same name. */
+export const DASHBOARD_PATH = "/add-info";
+
 export type TValue =
   | string
   | boolean

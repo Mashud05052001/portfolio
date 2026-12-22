@@ -82,6 +82,39 @@
   }
 }
 
+/* The dashboard uses the same parts, only smaller. */
+@layer components {
+  :where(.dashboard) .icon-link {
+    @apply h-9 w-9 rounded-lg;
+  }
+
+  :where(.dashboard) .primary-action,
+  :where(.dashboard) .secondary-action {
+    @apply h-9 rounded-lg px-4 hover:translate-y-0 hover:shadow-none;
+  }
+
+  /* Below 16px, iPhones zoom in on a field, so phones keep that size. */
+  :where(.dashboard) .field {
+    @apply rounded-lg px-3 py-1.5 sm:text-sm;
+  }
+
+  /* Grows with the text, so nothing is hidden in a small box. */
+  :where(.dashboard) textarea.field {
+    field-sizing: content;
+    min-height: 3.75rem;
+    max-height: 24rem;
+  }
+
+  /* Short fields side by side, long ones over the whole width. */
+  .field-grid {
+    @apply grid items-start gap-x-4 gap-y-3 sm:grid-cols-2;
+  }
+
+  .field-grid > .wide {
+    @apply sm:col-span-2;
+  }
+}
+
 /* ---------- Animation ---------- */
 
 .stack-card {

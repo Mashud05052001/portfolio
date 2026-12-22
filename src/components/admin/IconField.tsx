@@ -30,19 +30,19 @@ export default function IconField({ value, onChange, ...props }: TProps) {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-white">
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-white">
         {value && (
           <Image
             src={value}
             alt=""
-            width={28}
-            height={28}
-            className="h-7 w-7"
+            width={20}
+            height={20}
+            className="h-5 w-5"
           />
         )}
       </span>
-      <div className="min-w-40 flex-1">
+      <div className="min-w-32 flex-1">
         <select
           {...props}
           value={value}

@@ -2,6 +2,7 @@
 
 import { TField, TValue, TValues } from "@/src/config/admin-forms";
 import { toFormValues } from "@/src/lib/form-values";
+import clsx from "clsx";
 import dynamic from "next/dynamic";
 import IconField from "./IconField";
 import ListField from "./ListField";
@@ -85,7 +86,7 @@ export default function FormField({
         return (
           <textarea
             {...inputProps}
-            rows={Math.max(4, (value as string[]).length + 1)}
+            rows={Math.max(3, (value as string[]).length + 1)}
             value={(value as string[]).join("\n")}
             onChange={(event) =>
               onChange(event.target.value ? event.target.value.split("\n") : [])
@@ -130,10 +131,10 @@ export default function FormField({
       case "group":
         return (
           <>
-            <label className="flex items-center gap-3">
+            <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
-                className="h-5 w-5 accent-audio"
+                className="h-4 w-4 accent-audio"
                 checked={Boolean(value)}
                 onChange={(event) =>
                   onChange(
@@ -144,7 +145,7 @@ export default function FormField({
               {field.switchLabel}
             </label>
             {value && (
-              <div className="mt-5 space-y-5">
+              <div className="field-grid mt-3">
                 <FormFields
                   fields={field.fields}
                   path={path}
@@ -169,20 +170,20 @@ export default function FormField({
   };
 
   const hint = field.hint && (
-    <p id={`${path}-hint`} className="mb-2 text-sm text-muted">
+    <p id={`${path}-hint`} className="my-1 text-xs text-muted">
       {field.hint}
     </p>
   );
   const errorText = error && (
-    <p id={`${path}-error`} className="mt-1.5 text-sm text-danger">
+    <p id={`${path}-error`} className="mt-1 text-sm text-danger">
       {error}
     </p>
   );
 
   if (field.type === "list" || field.type === "group") {
     return (
-      <fieldset>
-        <legend className="mb-2 text-sm font-semibold">{field.label}</legend>
+      <fieldset className="wide min-w-0">
+        <legend className="mb-1 text-sm font-semibold">{field.label}</legend>
         {hint}
         {renderInput()}
         {errorText}
@@ -191,19 +192,23 @@ export default function FormField({
   }
 
   return (
-    <div>
+    <div
+      className={clsx(
+        ["textarea", "lines", "richtext"].includes(field.type) && "wide",
+      )}
+    >
       <label
         htmlFor={field.type === "richtext" ? undefined : path}
-        className="mb-2 block text-sm font-semibold"
+        className="mb-1 block text-sm font-semibold"
       >
         {field.label}
         {field.isOptional && (
           <span className="font-normal text-muted"> (optional)</span>
         )}
       </label>
-      {hint}
       {renderInput()}
       {errorText}
+      {hint}
     </div>
   );
 }

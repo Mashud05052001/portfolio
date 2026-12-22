@@ -36,10 +36,33 @@ Measured on 3,174 unseen FakeAVCeleb v1.2 clips.
 - Scroll animations that switch off for visitors who prefer reduced motion.
 - A contact form that sends messages by email.
 - Pages for each project and article, with a sitemap and link previews.
-- A private dashboard at `/admin`, where every text, photo and project can be edited. Changes appear on the site right after saving.
+- A private [dashboard](#dashboard-add-info) for editing all the content.
 - A backup of the content in the code, so the site can be built even when the API is down.
 
 **Built with** Next.js 15 (App Router), React 18, TypeScript, Tailwind CSS, Framer Motion, Tiptap, React Hook Form and Zod. The content comes from a separate REST API made with Express.js and MongoDB.
+
+## Dashboard (`/add-info`)
+
+All content of the website is edited at `/add-info`, without touching the code. Only the admin can log in, and no page links to it.
+
+| Page | What can be changed |
+| --- | --- |
+| Profile | Name, headline, introduction, numbers, about text, contact details, photo and resume |
+| Page sections | Order, titles and menu names of the homepage sections, and which ones are shown |
+| Projects, Writing | Text with formatting, links and a cover image. Each item gets its own page |
+| Research, Skills, Experience, Education, Awards, Leadership, Languages | The entries of each section |
+
+Entries can be added, edited, reordered and deleted. A deleted entry can be restored. A saved change appears on the website right away.
+
+**How the login is protected**
+
+- The email and password are checked by the API, which stores only a hash of the password.
+- A login lasts one hour and can not be extended. The top bar shows the time left.
+- The access token works for one minute and is kept in memory only. It is renewed with a cookie that scripts can not read.
+- Closing the browser or logging out ends the session.
+- Five wrong passwords block a visitor for 15 minutes.
+
+If the hour ends while something is being edited, the text is still there after the next login.
 
 ## Run it locally
 
@@ -55,7 +78,7 @@ pnpm dev
 
 Then open http://localhost:3000.
 
-Without the API, the site shows the backup content and everything except `/admin` works.
+Without the API, the site shows the backup content and everything except the dashboard works.
 
 | Variable | Needed for |
 | --- | --- |
@@ -73,7 +96,7 @@ Without the two contact variables, the form opens the visitor's email app instea
 src/
 ├── actions/      Sends the contact form message, refreshes the site after an edit
 ├── app/(site)/   The public pages
-├── app/admin/    The dashboard
+├── app/add-info/ The dashboard
 ├── components/   Page sections, dashboard parts and animations
 ├── config/       Fonts, site address and the forms of the dashboard
 ├── data/         The backup content

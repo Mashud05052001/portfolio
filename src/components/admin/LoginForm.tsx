@@ -2,9 +2,16 @@ import { getErrorMessage, login } from "@/src/lib/admin-api";
 import { FormEvent, useState } from "react";
 import Logo from "../shared/Logo";
 
-type TProps = { note?: string; onLogin: () => void };
+type TProps = {
+  note?: string;
+  /** Receives the time at which the session ends. */
+  onLogin: (endsAt: number) => void;
+};
 
-export default function LoginForm({ note, onLogin }: TProps) {
+export default function LoginForm({
+  note = "You stay logged in for one hour.",
+  onLogin,
+}: TProps) {
   const [error, setError] = useState("");
   const [isBusy, setIsBusy] = useState(false);
 
@@ -15,8 +22,9 @@ export default function LoginForm({ note, onLogin }: TProps) {
     setIsBusy(true);
     setError("");
     try {
-      await login(String(form.get("email")), String(form.get("password")));
-      onLogin();
+      onLogin(
+        await login(String(form.get("email")), String(form.get("password"))),
+      );
     } catch (failure) {
       setError(getErrorMessage(failure));
     } finally {
@@ -25,17 +33,17 @@ export default function LoginForm({ note, onLogin }: TProps) {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-5">
+    <main className="dashboard flex min-h-screen items-center justify-center p-5">
       <form
         onSubmit={onSubmit}
-        className="w-full max-w-sm rounded-3xl border border-line bg-surface p-6 sm:p-8"
+        className="w-full max-w-sm rounded-2xl border border-line bg-surface p-6"
       >
         <Logo className="h-7 w-auto" />
-        <h1 className="mt-6 font-display text-3xl font-bold">Log in</h1>
-        {note && <p className="mt-2 text-muted">{note}</p>}
+        <h1 className="mt-5 font-display text-2xl font-bold">Log in</h1>
+        <p className="mt-1 text-sm text-muted">{note}</p>
         <label
           htmlFor="login-email"
-          className="mb-2 mt-6 block text-sm font-semibold"
+          className="mb-1 mt-4 block text-sm font-semibold"
         >
           Email
         </label>
@@ -49,7 +57,7 @@ export default function LoginForm({ note, onLogin }: TProps) {
         />
         <label
           htmlFor="login-password"
-          className="mb-2 mt-5 block text-sm font-semibold"
+          className="mb-1 mt-3 block text-sm font-semibold"
         >
           Password
         </label>
@@ -61,13 +69,13 @@ export default function LoginForm({ note, onLogin }: TProps) {
           required
           className="field"
         />
-        <p role="alert" className="mt-3 min-h-6 text-sm text-danger">
+        <p role="alert" className="mt-2 min-h-5 text-sm text-danger">
           {error}
         </p>
         <button
           type="submit"
           disabled={isBusy}
-          className="primary-action mt-3 w-full disabled:opacity-60"
+          className="primary-action mt-2 w-full disabled:opacity-60"
         >
           {isBusy ? "Logging in…" : "Log in"}
         </button>
