@@ -3,68 +3,185 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --bg: 245 247 251;
+    --surface: 255 255 255;
+    --line: 214 221 234;
+    --fg: 14 24 48;
+    --muted: 78 91 120;
+    --visual: 166 77 4;
+    --audio: 11 110 105;
+    --action: 255 180 84;
+    --danger: 190 18 60;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg: 10 16 32;
+    --surface: 18 27 50;
+    --line: 38 50 82;
+    --fg: 240 244 252;
+    --muted: 160 174 204;
+    --visual: 255 180 84;
+    --audio: 84 220 210;
+    --danger: 253 164 175;
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 64px;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--action));
+    color: #0e1830;
   }
 
   a,
   button {
-    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-300;
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-visual;
   }
 }
 
 @layer components {
   .section-container {
-    @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
   .page-heading {
-    @apply text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl;
-  }
-
-  .surface-card {
-    @apply rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900;
+    @apply font-display text-4xl font-bold tracking-tight sm:text-6xl;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300;
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium text-muted;
   }
 
   .text-link {
-    @apply inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 underline-offset-4 hover:underline dark:text-blue-300;
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 transition-colors hover:text-visual hover:underline;
   }
 
   .icon-link {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-fg;
   }
 
   .primary-action {
-    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-800;
+    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-action px-6 text-sm font-semibold text-[#0e1830] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-8px_rgb(var(--action)/0.7)];
   }
 
   .secondary-action {
-    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 px-5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800;
+    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line px-6 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:border-fg;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-audio focus:ring-1 focus:ring-audio aria-[invalid=true]:border-danger;
   }
 }
 
-/* One small fade as a section scrolls in. Skipped for visitors who prefer
-   reduced motion, when printing, and in browsers without support. */
+/* ---------- Animation ---------- */
+
+.stack-card {
+  position: relative;
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry min(40%, 200px);
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--delay, 0) * 1ms);
+  }
+
+  .letter {
+    animation: letter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(100ms + var(--i) * 30ms);
+  }
+
+  .marquee-track {
+    animation: marquee 45s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .pulse-x {
+    animation: pulse-x 2.4s ease-in-out infinite both;
+  }
+
+  .pulse-y {
+    animation: pulse-y 2.4s ease-in-out infinite both;
+  }
+
+  /* Project cards pin and stack where a whole card fits on the screen. */
+  @media (min-width: 1024px) and (min-height: 700px) {
+    .stack-card {
+      position: sticky;
+      top: calc(6rem + var(--index) * 0.9rem);
+      transform: scale(var(--scale, 1));
+      transform-origin: top;
     }
   }
 }
 
-@keyframes reveal {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(24px);
   }
+}
+
+@keyframes letter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.6em) rotate(8deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-x {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-y {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* The light/dark switch grows as a circle from the button (ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,13 +190,24 @@
   }
 }
 
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* HTML written in the dashboard editor */
 .article-content {
-  @apply leading-8 text-slate-700 dark:text-slate-300;
+  @apply leading-8 text-muted;
 }
 
 .article-content :is(h1, h2, h3, h4) {
-  @apply mb-3 mt-8 text-xl font-semibold text-slate-900 dark:text-white;
+  @apply mb-3 mt-8 font-display text-2xl font-semibold text-fg;
+}
+
+.article-content strong {
+  @apply text-fg;
 }
 
 .article-content > div > :first-child {
@@ -103,5 +231,5 @@
 }
 
 .article-content a {
-  @apply text-blue-700 underline dark:text-blue-300;
+  @apply text-audio underline;
 }

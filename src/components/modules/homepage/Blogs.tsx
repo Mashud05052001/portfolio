@@ -1,6 +1,7 @@
 import { getBlogs } from "@/src/lib/content";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import Reveal from "../../animation/Reveal";
 import Section from "../../shared/Section";
 import { BlogCard } from "../blogs/BlogCard";
 
@@ -13,11 +14,11 @@ export default async function Blogs() {
 
   return (
     <Section id="blogs" title="Writing">
-      <div className="space-y-8">
+      <Reveal className="space-y-8">
         {blogs.slice(0, FEATURED_COUNT).map((blog) => (
           <BlogCard blog={blog} headingLevel="h3" key={blog._id} />
         ))}
-      </div>
+      </Reveal>
       {blogs.length > FEATURED_COUNT && (
         <Link href="/blogs" className="text-link mt-8">
           All posts <ArrowRight className="h-4 w-4" />

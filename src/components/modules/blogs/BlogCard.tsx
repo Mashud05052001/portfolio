@@ -10,7 +10,7 @@ type TProps = {
 export const BlogCard = ({ blog, headingLevel: Heading }: TProps) => {
   return (
     <article className="flex flex-col gap-5 sm:flex-row">
-      <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 sm:w-56">
+      <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-2xl border border-line sm:w-56">
         <Image
           src={blog.image}
           alt=""
@@ -20,18 +20,18 @@ export const BlogCard = ({ blog, headingLevel: Heading }: TProps) => {
         />
       </div>
       <div>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-muted">
           {blog.category}
         </p>
-        <Heading className="mt-1 text-lg font-semibold text-slate-900 dark:text-white">
+        <Heading className="mt-1 font-display text-xl font-semibold">
           <Link
             href={`/blogs/${blog._id}`}
-            className="hover:text-blue-700 dark:hover:text-blue-300"
+            className="transition-colors hover:text-visual"
           >
             {blog.title}
           </Link>
         </Heading>
-        <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+        <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted">
           {blog.overview}
         </p>
       </div>

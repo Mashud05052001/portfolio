@@ -1,25 +1,32 @@
 import { ReactNode } from "react";
+import Reveal from "../animation/Reveal";
 
 type TProps = {
   id: string;
   title: string;
+  lead?: string;
   children: ReactNode;
 };
 
-export default function Section({ id, title, children }: TProps) {
+export default function Section({ id, title, lead, children }: TProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`}>
-      <div className="section-container">
-        <div className="grid gap-8 border-t border-slate-200 py-14 dark:border-slate-800 sm:py-20 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
-          <h2
-            id={`${id}-title`}
-            className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
-          >
-            {title}
-          </h2>
-          <div className="reveal min-w-0">{children}</div>
-        </div>
-      </div>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="section-container py-16 sm:py-24"
+    >
+      <Reveal className="mb-10 sm:mb-14">
+        <h2
+          id={`${id}-title`}
+          className="font-display text-4xl font-bold tracking-tight sm:text-6xl"
+        >
+          {title}
+        </h2>
+        {lead && (
+          <p className="mt-4 max-w-2xl text-balance text-lg leading-8 text-muted">{lead}</p>
+        )}
+      </Reveal>
+      {children}
     </section>
   );
 }

@@ -7,6 +7,7 @@ import Education from "../components/modules/homepage/Education";
 import Projects from "../components/modules/homepage/Projects";
 import Research from "../components/modules/homepage/Research";
 import Skills from "../components/modules/homepage/Skills";
+import Stats from "../components/modules/homepage/Stats";
 import { siteConfig } from "../config/site";
 import { getPortfolioContent } from "../lib/content";
 
@@ -36,6 +37,7 @@ export default async function Page() {
         }}
       />
       <Designation />
+      <Stats />
       <AboutMe />
       <Research />
       <Projects />

@@ -1,23 +1,22 @@
-import { getProjects } from "@/src/lib/content";
+import { getPortfolioContent, getProjects } from "@/src/lib/content";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Section from "../../shared/Section";
-import ProjectCard from "../projects/ProjectCard";
+import ProjectStack from "../projects/ProjectStack";
 
 const FEATURED_COUNT = 4;
 
 export default async function Projects() {
-  const projects = await getProjects();
+  const [projects, { profile }] = await Promise.all([
+    getProjects(),
+    getPortfolioContent(),
+  ]);
 
   return (
-    <Section id="projects" title="Projects">
-      <div className="grid gap-6 sm:grid-cols-2">
-        {projects.slice(0, FEATURED_COUNT).map((project) => (
-          <ProjectCard project={project} headingLevel="h3" key={project._id} />
-        ))}
-      </div>
+    <Section id="projects" title="Projects" lead={profile.projectsLead}>
+      <ProjectStack projects={projects.slice(0, FEATURED_COUNT)} />
       {projects.length > FEATURED_COUNT && (
-        <Link href="/projects" className="text-link mt-8">
+        <Link href="/projects" className="text-link mt-10">
           All projects <ArrowRight className="h-4 w-4" />
         </Link>
       )}

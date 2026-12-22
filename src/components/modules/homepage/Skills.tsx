@@ -1,5 +1,6 @@
 import { getPortfolioContent } from "@/src/lib/content";
 import Image from "next/image";
+import Reveal from "../../animation/Reveal";
 import Section from "../../shared/Section";
 
 export default async function Skills() {
@@ -7,35 +8,35 @@ export default async function Skills() {
 
   return (
     <Section id="skills" title="Skills">
-      <div className="space-y-6">
+      <div className="border-b border-line">
         {skillGroups.map((group) => (
-          <div
+          <Reveal
             key={group._id}
-            className="grid gap-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
+            className="grid gap-4 border-t border-line py-6 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-8"
           >
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white sm:pt-1.5">
+            <h3 className="font-display text-xl font-semibold">
               {group.title}
             </h3>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2.5">
               {group.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="inline-flex h-8 items-center gap-2 rounded-md bg-slate-100 px-2.5 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  className="inline-flex h-10 items-center gap-2.5 rounded-full border border-line bg-surface px-4 text-sm font-medium transition duration-300 hover:-translate-y-1 hover:border-audio"
                 >
                   {skill.image && (
                     <Image
                       src={skill.image}
                       alt=""
-                      width={16}
-                      height={16}
-                      className="h-4 w-4 dark:h-5 dark:w-5 dark:rounded dark:bg-white dark:p-0.5"
+                      width={20}
+                      height={20}
+                      className="h-5 w-5 dark:rounded dark:bg-white dark:p-0.5"
                     />
                   )}
                   {skill.name}
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         ))}
       </div>
     </Section>

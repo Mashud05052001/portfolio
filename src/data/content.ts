@@ -10,9 +10,21 @@ export const portfolioContent: TPortfolioContent = {
   profile: {
     name: "Mashudur Rahman Mahi",
     headline: "Full Stack Developer & AI Researcher",
+    builds: [
+      "full stack web apps",
+      "REST APIs",
+      "deepfake detectors",
+      "responsive interfaces",
+    ],
     intro:
       "I design and build complete web applications with React, Next.js and Node.js, and research multimodal deep learning for detecting audio-visual deepfakes.",
     photo: profilePhoto,
+    stats: [
+      { value: "3.85", label: "CGPA out of 4.00, B.Sc. in CSE with distinction" },
+      { value: "99.62%", label: "accuracy of my thesis model, TRICON-AV" },
+      { value: "48th", label: "of 140+ teams at the SUST programming contest 2026" },
+      { value: "6.5", label: "IELTS Academic band score, November 2026" },
+    ],
     about: [
       "I completed my B.Sc. in Computer Science & Engineering at Sylhet Engineering College, graduating with distinction and a CGPA of 3.85 out of 4.00. I specialise in full stack development and take products from database and API design through to a responsive, deployed interface.",
       "I also do research in multimodal deep learning. My thesis, TRICON-AV, detects audio-visual deepfakes and has been accepted at ICCIT 2026.",
@@ -23,6 +35,11 @@ export const portfolioContent: TPortfolioContent = {
     github: "https://github.com/Mashud05052001",
     linkedin: "https://www.linkedin.com/in/mrmahi/",
     resume: "/resume.pdf",
+    researchLead:
+      "My thesis asks a simple question about a video: do the picture and the sound really belong together?",
+    projectsLead:
+      "Complete products, from the database to the interface. Open one to see how it works.",
+    contactTitle: "Let’s build something real.",
     contactText:
       "I’m open to software engineering roles and research opportunities worldwide. Send me a message and I’ll get back to you.",
     highlights: [
@@ -98,6 +115,17 @@ export const portfolioContent: TPortfolioContent = {
         { value: "99.95%", label: "ROC-AUC" },
         { value: "99.50%", label: "Modality attribution" },
       ],
+      pipeline: {
+        streams: [
+          { signal: "visual", input: "Video", encoder: "CLIP ViT-L/14" },
+          { signal: "audio", input: "Audio", encoder: "Whisper-Small" },
+        ],
+        encoderNote: "Frozen, with low-rank adapters",
+        fusion: "Synchrony encoding",
+        fusionNote: "Compares both signals across time lags",
+        output: "Real or fake",
+        outputNote: "and which signal was altered",
+      },
       tech: ["PyTorch", "CLIP ViT-L/14", "Whisper-Small", "Low-rank adapters"],
     },
   ],
@@ -225,6 +253,7 @@ export const portfolioContent: TPortfolioContent = {
       title: "Inter-University Programming Contest",
       organization: "SUST CSE Carnival 2026",
       period: "12 Jul 2026",
+      highlight: "48th",
       description:
         "Ranked 48th among 140+ university teams with team SEC_Return_Zero.",
     },
@@ -234,6 +263,7 @@ export const portfolioContent: TPortfolioContent = {
       title: "Intra-University Idea Presentation",
       organization: "SEC CSE Fest 2022",
       period: "24 Aug 2022",
+      highlight: "7th",
       description:
         "Ranked 7th among 80+ participants and teams, pitching a technology solution to a panel of academic judges.",
     },

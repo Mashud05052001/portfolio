@@ -17,7 +17,10 @@ export type TClassName = {
 export type TProfile = {
   name: string;
   headline: string;
+  /** Finishes the sentence "I build ..." */
+  builds: string[];
   intro: string;
+  stats: { value: string; label: string }[];
   photo: string | StaticImageData;
   about: string[];
   highlights: {
@@ -31,6 +34,9 @@ export type TProfile = {
   github: string;
   linkedin: string;
   resume: string;
+  researchLead: string;
+  projectsLead: string;
+  contactTitle: string;
   contactText: string;
 };
 
@@ -51,6 +57,15 @@ export type TResearch = {
   period: string;
   points: string[];
   metrics: { value: string; label: string }[];
+  /** Two input streams that are encoded, compared and judged. */
+  pipeline?: {
+    streams: { signal: "visual" | "audio"; input: string; encoder: string }[];
+    encoderNote: string;
+    fusion: string;
+    fusionNote: string;
+    output: string;
+    outputNote: string;
+  };
   tech: string[];
 };
 
@@ -61,6 +76,8 @@ export type TActivity = {
   organization: string;
   period: string;
   description: string;
+  /** Shown large, such as a rank. */
+  highlight?: string;
 };
 
 export type TLanguage = {

@@ -1,44 +1,74 @@
 import { getPortfolioContent } from "@/src/lib/content";
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import Section from "../../shared/Section";
+import { Github, Linkedin, MapPin, Phone } from "lucide-react";
+import Reveal from "../../animation/Reveal";
 import ContactForm from "./ContactForm";
+import CopyEmail from "./CopyEmail";
 
 export default async function Contact() {
   const { profile } = await getPortfolioContent();
   const links = [
-    { icon: Mail, text: profile.email, href: `mailto:${profile.email}` },
     { icon: Phone, text: profile.phone, href: `tel:${profile.phone}` },
     { icon: Linkedin, text: "LinkedIn", href: profile.linkedin },
     { icon: Github, text: "GitHub", href: profile.github },
   ];
 
   return (
-    <Section id="contact-me" title="Contact">
-      <p className="text-lg leading-8 text-slate-600 dark:text-slate-300">
-        {profile.contactText}
-      </p>
-      <ul className="mb-10 mt-6 grid gap-x-6 gap-y-1 text-slate-700 dark:text-slate-200 sm:grid-cols-2">
-        {links.map(({ icon: Icon, text, href }) => (
-          <li key={href}>
+    <section
+      id="contact-me"
+      aria-labelledby="contact-me-title"
+      className="section-container py-20 sm:py-32"
+    >
+      <Reveal>
+        <h2
+          id="contact-me-title"
+          className="max-w-4xl font-display text-5xl font-extrabold leading-none tracking-tight sm:text-7xl lg:text-8xl"
+        >
+          {profile.contactTitle}
+        </h2>
+      </Reveal>
+      <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <Reveal>
+          <p className="max-w-md text-lg leading-8 text-muted">
+            {profile.contactText}
+          </p>
+          <p className="mb-5 mt-8">
             <a
-              href={href}
-              {...(href.startsWith("http") && {
-                target: "_blank",
-                rel: "noreferrer",
-              })}
-              className="inline-flex items-center gap-3 py-2 hover:text-blue-700 dark:hover:text-blue-300"
+              href={`mailto:${profile.email}`}
+              className="break-words font-display text-xl font-semibold underline decoration-visual decoration-2 underline-offset-8 transition-colors hover:text-visual sm:text-2xl"
             >
-              <Icon className="h-5 w-5 shrink-0" />
-              {text}
+              {profile.email}
             </a>
-          </li>
-        ))}
-        <li className="flex items-center gap-3 py-2">
-          <MapPin className="h-5 w-5 shrink-0" />
-          {profile.location}
-        </li>
-      </ul>
-      <ContactForm email={profile.email} />
-    </Section>
+          </p>
+          <CopyEmail email={profile.email} />
+          <ul className="mt-8 space-y-1">
+            {links.map(({ icon: Icon, text, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  {...(href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noreferrer",
+                  })}
+                  className="inline-flex items-center gap-3 py-2 transition-colors hover:text-visual"
+                >
+                  <Icon className="h-5 w-5 shrink-0" />
+                  {text}
+                </a>
+              </li>
+            ))}
+            <li className="flex items-center gap-3 py-2">
+              <MapPin className="h-5 w-5 shrink-0" />
+              {profile.location}
+            </li>
+          </ul>
+        </Reveal>
+        <Reveal
+          delay={0.1}
+          className="rounded-3xl border border-line bg-surface p-6 sm:p-8"
+        >
+          <ContactForm email={profile.email} />
+        </Reveal>
+      </div>
+    </section>
   );
 }

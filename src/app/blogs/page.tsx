@@ -22,7 +22,7 @@ export default async function Page() {
           ))}
         </div>
       ) : (
-        <p className="text-slate-600 dark:text-slate-300">
+        <p className="text-muted">
           {blogs
             ? "No posts yet."
             : "Posts couldn’t be loaded right now. Please try again in a few minutes."}

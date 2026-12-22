@@ -1,52 +1,69 @@
 import { getPortfolioContent } from "@/src/lib/content";
+import CountUp from "../../animation/CountUp";
+import Reveal from "../../animation/Reveal";
 import Section from "../../shared/Section";
+import ModelDiagram from "./ModelDiagram";
 
 export default async function Research() {
-  const { research } = await getPortfolioContent();
+  const { research, profile } = await getPortfolioContent();
 
   return (
-    <Section id="research" title="Research">
-      <div className="space-y-12">
+    <Section id="research" title="Research" lead={profile.researchLead}>
+      <div className="space-y-16">
         {research.map((item) => (
-          <article key={item._id}>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              {item.label} · {item.period}
-            </p>
-            <h3 className="mt-2 text-xl font-semibold leading-snug text-slate-900 dark:text-white sm:text-2xl">
-              {item.title}
-            </h3>
-            <p className="mt-3 text-slate-600 dark:text-slate-300">
-              {item.venue}
-            </p>
-            <p className="mt-1 font-medium text-blue-700 dark:text-blue-300">
-              {item.status}
-            </p>
+          <article
+            key={item._id}
+            className="rounded-3xl border border-line bg-surface p-5 sm:p-10"
+          >
+            <Reveal>
+              <p className="text-sm text-muted">
+                {item.label} · {item.period}
+              </p>
+              <h3 className="mt-3 max-w-4xl font-display text-2xl font-semibold leading-tight sm:text-4xl">
+                {item.title}
+              </h3>
+              <p className="mt-4 text-muted">{item.venue}</p>
+              <p className="mt-1 font-semibold text-visual">{item.status}</p>
+            </Reveal>
 
-            <dl className="surface-card my-6 grid grid-cols-3 gap-4 p-4 sm:p-6">
-              {item.metrics.map((metric) => (
-                <div key={metric.label} className="flex flex-col-reverse justify-end">
-                  <dt className="text-xs text-slate-600 dark:text-slate-300 sm:text-sm">
-                    {metric.label}
-                  </dt>
-                  <dd className="text-xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                    {metric.value}
+            {item.pipeline && (
+              <Reveal className="my-10">
+                <ModelDiagram pipeline={item.pipeline} />
+              </Reveal>
+            )}
+
+            <dl className="grid gap-6 border-y border-line py-8 sm:grid-cols-3">
+              {item.metrics.map((metric, index) => (
+                <Reveal
+                  key={metric.label}
+                  delay={index * 0.1}
+                  className="flex flex-col-reverse justify-end"
+                >
+                  <dt className="mt-1 text-muted">{metric.label}</dt>
+                  <dd className="font-display text-5xl font-bold tracking-tight lg:text-6xl">
+                    <CountUp value={metric.value} />
                   </dd>
-                </div>
+                </Reveal>
               ))}
             </dl>
 
-            <ul className="list-disc space-y-2 pl-5 leading-7 text-slate-600 dark:text-slate-300">
-              {item.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-              {item.tech.map((tech) => (
-                <li key={tech} className="chip">
-                  {tech}
-                </li>
-              ))}
-            </ul>
+            <Reveal className="mt-8 grid gap-8 lg:grid-cols-[1fr_18rem]">
+              <ul className="list-disc space-y-3 pl-5 leading-7 text-muted">
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <ul
+                className="flex flex-wrap content-start gap-2"
+                aria-label="Technologies"
+              >
+                {item.tech.map((tech) => (
+                  <li key={tech} className="chip">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </article>
         ))}
       </div>

@@ -41,14 +41,14 @@ export default async function SingleBlog({ params }: TProps) {
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <BackLink href="/blogs" text="All posts" />
-      <p className="mb-2 text-sm text-slate-500 dark:text-slate-400">
+      <p className="mb-2 text-sm text-muted">
         {blog.category}
       </p>
       <h1 className="page-heading">{blog.title}</h1>
-      <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
+      <p className="mt-4 text-lg leading-8 text-muted">
         {blog.overview}
       </p>
-      <div className="relative my-8 aspect-video overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+      <div className="relative my-8 aspect-video overflow-hidden rounded-2xl border border-line">
         <Image
           src={blog.image}
           alt=""

@@ -1,33 +1,17 @@
 "use client";
 
-import type { ThemeProviderProps } from "next-themes";
-
-import * as React from "react";
+import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
+import { ThemeProvider } from "next-themes";
+import { ReactNode } from "react";
 import { Toaster } from "sonner";
-import { NextUIProvider } from "@nextui-org/system";
-import { useRouter } from "next/navigation";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
 
-export interface ProvidersProps {
-  children: React.ReactNode;
-  themeProps?: ThemeProviderProps;
-}
-
-declare module "@react-types/shared" {
-  interface RouterConfig {
-    routerOptions: NonNullable<
-      Parameters<ReturnType<typeof useRouter>["push"]>[1]
-    >;
-  }
-}
-
-export function Providers({ children, themeProps }: ProvidersProps) {
-  const router = useRouter();
-
+export function Providers({ children }: { children: ReactNode }) {
   return (
-    <NextUIProvider navigate={router.push}>
-      <NextThemesProvider {...themeProps}>{children}</NextThemesProvider>
-      <Toaster position="top-right" duration={2000} />
-    </NextUIProvider>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </LazyMotion>
+      <Toaster position="top-right" />
+    </ThemeProvider>
   );
 }

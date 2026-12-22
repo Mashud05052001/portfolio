@@ -1,81 +1,100 @@
 import { getPortfolioContent } from "@/src/lib/content";
-import { Download, FileText, Github, Linkedin, Mail } from "lucide-react";
-import Image from "next/image";
+import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
+import { CSSProperties } from "react";
+import RotatingPhrase from "../../animation/RotatingPhrase";
+import SignalWave from "../../animation/SignalWave";
+import Portrait from "./Portrait";
+
+const delay = (ms: number) => ({ "--delay": ms }) as CSSProperties;
 
 export default async function Designation() {
   const { profile } = await getPortfolioContent();
+  const words = profile.name.split(" ");
+  const socials = [
+    { label: "GitHub profile", href: profile.github, icon: Github },
+    { label: "LinkedIn profile", href: profile.linkedin, icon: Linkedin },
+    { label: "Send an email", href: `mailto:${profile.email}`, icon: Mail },
+  ];
+  let letterIndex = 0;
 
   return (
-    <section id="home" aria-label="Introduction">
-      <div className="section-container grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:py-24">
+    <section
+      id="home"
+      aria-label="Introduction"
+      className="relative overflow-hidden"
+    >
+      <SignalWave className="absolute inset-x-0 bottom-0 h-40 w-full sm:h-44" />
+      <div className="section-container relative grid items-center gap-12 pb-44 pt-12 lg:min-h-[calc(100svh-73px)] lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-16 lg:pb-40 lg:pt-8 xl:grid-cols-[minmax(0,1fr)_23rem]">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-            {profile.name}
-          </h1>
-          <p className="mt-4 text-xl font-medium text-blue-700 dark:text-blue-300">
+          <p className="rise font-semibold text-audio" style={delay(0)}>
             {profile.headline}
           </p>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">
+          <h1
+            aria-label={profile.name}
+            className="mt-4 font-display text-[clamp(3rem,13vw,4.5rem)] font-extrabold leading-[0.95] tracking-tight lg:text-[clamp(4.5rem,min(7.4vw,12svh),6.5rem)]"
+          >
+            {words.map((word) => (
+              <span key={word} aria-hidden className="block whitespace-nowrap">
+                {word.split("").map((letter) => (
+                  <span
+                    key={letterIndex}
+                    className="letter inline-block"
+                    style={{ "--i": letterIndex++ } as CSSProperties}
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </h1>
+          <p
+            className="rise mt-6 font-display text-2xl font-semibold sm:text-3xl"
+            style={delay(700)}
+          >
+            I build <RotatingPhrase phrases={profile.builds} />
+          </p>
+          <p
+            className="rise mt-4 max-w-xl text-lg leading-8 text-muted"
+            style={delay(800)}
+          >
             {profile.intro}
           </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={profile.resume}
-              target="_blank"
-              rel="noreferrer"
-              className="primary-action"
-            >
-              <FileText className="h-4 w-4" />
-              View Resume
+          <div
+            className="rise mt-8 flex flex-wrap items-center gap-3"
+            style={delay(900)}
+          >
+            <a href="#projects" className="primary-action">
+              See my work
+              <ArrowDown className="h-4 w-4" />
             </a>
             <a
               href={profile.resume}
               download={`${profile.name.replaceAll(" ", "-")}-Resume.pdf`}
-              className="secondary-action"
+              className="secondary-action bg-bg/70"
             >
               <Download className="h-4 w-4" />
-              Download
+              Download resume
             </a>
-          </div>
-          <div className="-ml-3 mt-4 flex">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub profile"
-              className="icon-link"
-            >
-              <Github className="h-5 w-5" />
-            </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn profile"
-              className="icon-link"
-            >
-              <Linkedin className="h-5 w-5" />
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              aria-label="Send an email"
-              className="icon-link"
-            >
-              <Mail className="h-5 w-5" />
-            </a>
+            <div className="flex">
+              {socials.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  {...(href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noreferrer",
+                  })}
+                  className="icon-link"
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-
-        <div className="relative order-first aspect-square w-40 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 md:order-none md:aspect-[4/5] md:w-full">
-          <Image
-            src={profile.photo}
-            alt={profile.name}
-            fill
-            priority
-            sizes="(min-width: 768px) 320px, 160px"
-            className="object-cover object-top"
-          />
+        <div className="mx-auto w-full max-w-[17rem] sm:max-w-xs lg:max-w-none">
+          <Portrait src={profile.photo} alt={profile.name} />
         </div>
       </div>
     </section>

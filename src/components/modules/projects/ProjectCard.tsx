@@ -13,26 +13,26 @@ export default function ProjectCard({
   headingLevel: Heading,
 }: TProps) {
   return (
-    <article className="surface-card flex flex-col overflow-hidden">
-      <div className="relative aspect-video border-b border-slate-200 dark:border-slate-800">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="relative aspect-video overflow-hidden border-b border-line">
         <Image
           src={project.image}
           alt=""
           fill
           sizes="(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover object-top"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <Heading className="text-lg font-semibold text-slate-900 dark:text-white">
+        <Heading className="font-display text-xl font-semibold">
           <Link
             href={`/projects/${project._id}`}
-            className="hover:text-blue-700 dark:hover:text-blue-300"
+            className="transition-colors hover:text-visual"
           >
             {project.title}
           </Link>
         </Heading>
-        <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-sm leading-6 text-muted">
           {project.overview}
         </p>
         <ul className="my-4 flex flex-wrap gap-2" aria-label="Technologies">

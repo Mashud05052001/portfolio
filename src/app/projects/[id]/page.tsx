@@ -42,12 +42,12 @@ export default async function SingleProject({ params }: TProps) {
     <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <BackLink href="/projects" text="All projects" />
       <h1 className="page-heading">{project.title}</h1>
-      <p className="mb-6 mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
+      <p className="mb-6 mt-4 text-lg leading-8 text-muted">
         {project.overview}
       </p>
       <ProjectLinks project={project} />
 
-      <div className="relative my-8 aspect-video overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+      <div className="relative my-8 aspect-video overflow-hidden rounded-2xl border border-line">
         <Image
           src={project.image}
           alt={`${project.title} screenshot`}

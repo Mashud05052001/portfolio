@@ -1,5 +1,7 @@
 import { getPortfolioContent } from "@/src/lib/content";
 import { BrainCircuit, Code2, Terminal } from "lucide-react";
+import Reveal from "../../animation/Reveal";
+import ScrollFillText from "../../animation/ScrollFillText";
 import Section from "../../shared/Section";
 
 const highlightIcons = {
@@ -10,27 +12,34 @@ const highlightIcons = {
 
 export default async function AboutMe() {
   const { profile } = await getPortfolioContent();
+  const [opening, ...rest] = profile.about;
 
   return (
     <Section id="about-me" title="About">
-      <div className="space-y-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
-        {profile.about.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-      <ul className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
-        {profile.highlights.map((highlight) => {
+      <ScrollFillText
+        text={opening}
+        className="max-w-5xl font-display text-2xl font-medium leading-snug sm:text-4xl sm:leading-snug"
+      />
+      {rest.map((paragraph) => (
+        <Reveal key={paragraph} className="mt-8 max-w-2xl">
+          <p className="text-lg leading-8 text-muted">{paragraph}</p>
+        </Reveal>
+      ))}
+      <ul className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
+        {profile.highlights.map((highlight, index) => {
           const Icon = highlightIcons[highlight.icon];
 
           return (
             <li key={highlight.title}>
-              <Icon className="h-5 w-5 text-blue-700 dark:text-blue-300" />
-              <h3 className="mt-3 font-semibold text-slate-900 dark:text-white">
-                {highlight.title}
-              </h3>
-              <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                {highlight.description}
-              </p>
+              <Reveal delay={index * 0.1} className="border-t border-line pt-6">
+                <Icon className="h-6 w-6 text-visual" />
+                <h3 className="mt-4 font-display text-xl font-semibold">
+                  {highlight.title}
+                </h3>
+                <p className="mt-2 leading-7 text-muted">
+                  {highlight.description}
+                </p>
+              </Reveal>
             </li>
           );
         })}
