@@ -77,7 +77,6 @@ export type TProject = {
   overview: string;
   description: string;
   tech: string[];
-  // image: string;
   image: string | StaticImageData;
   live: string;
   githubClient: string;
