@@ -1,5 +1,12 @@
 import clsx from "clsx";
-import { InputHTMLAttributes, ReactNode, useEffect, useRef } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import {
+  InputHTMLAttributes,
+  ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import Logo from "../shared/Logo";
 
 type TCardProps = { title: string; note: ReactNode; children: ReactNode };
@@ -25,14 +32,19 @@ type TFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   isFirst?: boolean;
 };
 
+/** A password gets an eye button that shows what was typed. */
 export function AuthField({
   id,
   label,
   isFirst,
   className,
+  type,
   ...props
 }: TFieldProps) {
   const input = useRef<HTMLInputElement>(null);
+  const [isShown, setIsShown] = useState(false);
+  const isPassword = type === "password";
+  const Icon = isShown ? EyeOff : Eye;
 
   useEffect(() => {
     if (isFirst) input.current?.focus();
@@ -43,13 +55,34 @@ export function AuthField({
       <label htmlFor={id} className="mb-1 mt-4 block text-sm font-semibold">
         {label}
       </label>
-      <input
-        ref={input}
-        id={id}
-        required
-        className={clsx("field", className)}
-        {...props}
-      />
+      <div className="relative">
+        <input
+          ref={input}
+          id={id}
+          type={isShown ? "text" : type}
+          required
+          className={clsx(
+            "field",
+            isPassword && "pr-11 [&::-ms-reveal]:hidden",
+            className,
+          )}
+          // Some browsers send visible text to an online spell checker.
+          spellCheck={isPassword ? false : undefined}
+          autoCapitalize={isPassword ? "none" : undefined}
+          {...props}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            aria-label={isShown ? "Hide password" : "Show password"}
+            aria-controls={id}
+            onClick={() => setIsShown(!isShown)}
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-lg text-muted hover:text-fg"
+          >
+            <Icon className="h-4 w-4" />
+          </button>
+        )}
+      </div>
     </>
   );
 }
