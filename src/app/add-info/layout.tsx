@@ -1,4 +1,5 @@
 import AdminShell from "@/src/components/admin/AdminShell";
+import DashboardTheme from "@/src/components/admin/DashboardTheme";
 import { Metadata } from "next";
 import { ReactNode } from "react";
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  return <AdminShell>{children}</AdminShell>;
+  return (
+    <DashboardTheme>
+      <AdminShell>{children}</AdminShell>
+    </DashboardTheme>
+  );
 }

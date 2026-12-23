@@ -1,5 +1,7 @@
+// The utility classes in globals.css have to win, so they come last.
+import "@/src/styles/site.css";
 import "@/src/styles/globals.css";
-import { fontDisplay, fontSans } from "@/src/config/fonts";
+import { fontVariables } from "@/src/config/fonts";
 import { siteConfig } from "@/src/config/site";
 import clsx from "clsx";
 import { Metadata, Viewport } from "next";
@@ -13,26 +15,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1020" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
   ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html suppressHydrationWarning lang="en" data-scroll-behavior="smooth">
-      <body
-        className={clsx(
-          "min-h-screen",
-          fontSans.variable,
-          fontDisplay.variable,
-        )}
-      >
-        <noscript>
-          <style>
-            {"[data-reveal]{opacity:1!important;transform:none!important}"}
-          </style>
-        </noscript>
+      <body className={clsx("min-h-screen", fontVariables)}>
         <Providers>{children}</Providers>
       </body>
     </html>

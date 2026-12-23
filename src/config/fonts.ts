@@ -1,11 +1,30 @@
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Geist,
+  Geist_Mono,
+  Inter,
+} from "next/font/google";
 
-export const fontSans = Inter({
+const fontSans = Geist({ subsets: ["latin"], variable: "--font-geist" });
+
+const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
+
+// Only the dashboard uses these, so visitors don't download them.
+const dashboardSans = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
+  preload: false,
 });
 
-export const fontDisplay = Bricolage_Grotesque({
+const dashboardDisplay = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-bricolage",
+  preload: false,
 });
+
+export const fontVariables = [
+  fontSans,
+  fontMono,
+  dashboardSans,
+  dashboardDisplay,
+].map(({ variable }) => variable);

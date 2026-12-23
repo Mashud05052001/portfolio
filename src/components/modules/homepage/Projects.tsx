@@ -1,8 +1,7 @@
 import { TSectionProps } from "@/src/types";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Section from "../../shared/Section";
-import ProjectStack from "../projects/ProjectStack";
+import ProjectCard from "../projects/ProjectCard";
 
 const FEATURED_COUNT = 4;
 
@@ -11,10 +10,19 @@ export default function Projects({ section, content }: TSectionProps) {
 
   return (
     <Section section={section}>
-      <ProjectStack projects={projects.slice(0, FEATURED_COUNT)} />
+      <div className="cards grid gap-6 md:grid-cols-2">
+        {projects.slice(0, FEATURED_COUNT).map((project, index) => (
+          <ProjectCard
+            key={project._id}
+            project={project}
+            index={index}
+            headingLevel="h3"
+          />
+        ))}
+      </div>
       {projects.length > FEATURED_COUNT && (
-        <Link href="/projects" className="text-link mt-10">
-          All projects <ArrowRight className="h-4 w-4" />
+        <Link href="/projects" className="underline-link mt-10 inline-block">
+          All projects ↗
         </Link>
       )}
     </Section>

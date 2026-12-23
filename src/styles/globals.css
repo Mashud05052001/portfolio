@@ -5,11 +5,17 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg: 245 247 251;
+    --bg: 250 250 249;
     --surface: 255 255 255;
-    --line: 214 221 234;
-    --fg: 14 24 48;
-    --muted: 78 91 120;
+    --sunk: 243 243 241;
+    --line: 228 228 231;
+    --faint: 207 207 212;
+    --fg: 10 10 10;
+    --body: 63 63 70;
+    --muted: 92 92 102;
+    --accent: 31 79 224;
+    --photo: 228 231 238;
+    --ok: 22 163 74;
     --visual: 166 77 4;
     --audio: 11 110 105;
     --action: 255 180 84;
@@ -18,14 +24,48 @@
 
   .dark {
     color-scheme: dark;
+    --bg: 11 11 12;
+    --surface: 19 19 22;
+    --sunk: 24 24 27;
+    --line: 38 38 43;
+    --faint: 56 56 63;
+    --fg: 250 250 249;
+    --body: 212 212 216;
+    --muted: 161 161 170;
+    --accent: 142 166 255;
+    --photo: 214 219 230;
+    --ok: 74 222 128;
+    --visual: 255 180 84;
+    --audio: 84 220 210;
+    --danger: 253 164 175;
+  }
+
+  /* The dashboard and its login have their own colours and fonts. */
+  :root:has(.dashboard) {
+    --bg: 245 247 251;
+    --surface: 255 255 255;
+    --line: 214 221 234;
+    --fg: 14 24 48;
+    --muted: 78 91 120;
+    --accent: var(--visual);
+  }
+
+  .dark:has(.dashboard) {
     --bg: 10 16 32;
     --surface: 18 27 50;
     --line: 38 50 82;
     --fg: 240 244 252;
     --muted: 160 174 204;
-    --visual: 255 180 84;
-    --audio: 84 220 210;
-    --danger: 253 164 175;
+  }
+
+  body {
+    --font-sans: var(--font-geist);
+    --font-display: var(--font-geist);
+  }
+
+  body:has(.dashboard) {
+    --font-sans: var(--font-inter);
+    --font-display: var(--font-bricolage);
   }
 
   html {
@@ -38,27 +78,21 @@
   }
 
   ::selection {
-    background: rgb(var(--action));
-    color: #0e1830;
+    background: rgb(var(--accent));
+    color: rgb(var(--bg));
   }
 
   a,
   button {
-    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-visual;
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent;
   }
 }
+
+/* ---------- Dashboard ---------- */
 
 @layer components {
   .section-container {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
-  }
-
-  .page-heading {
-    @apply font-display text-4xl font-bold tracking-tight sm:text-6xl;
-  }
-
-  .chip {
-    @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-xs font-medium text-muted;
   }
 
   .text-link {
@@ -66,40 +100,29 @@
   }
 
   .icon-link {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-fg;
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-fg;
+  }
+
+  .primary-action,
+  .secondary-action {
+    @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition duration-300;
   }
 
   .primary-action {
-    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-action px-6 text-sm font-semibold text-[#0e1830] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-8px_rgb(var(--action)/0.7)];
+    @apply bg-action text-[#0e1830];
   }
 
   .secondary-action {
-    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line px-6 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:border-fg;
-  }
-
-  .field {
-    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-base outline-none transition-colors placeholder:text-muted focus:border-audio focus:ring-1 focus:ring-audio aria-[invalid=true]:border-danger;
-  }
-}
-
-/* The dashboard uses the same parts, only smaller. */
-@layer components {
-  :where(.dashboard) .icon-link {
-    @apply h-9 w-9 rounded-lg;
-  }
-
-  :where(.dashboard) .primary-action,
-  :where(.dashboard) .secondary-action {
-    @apply h-9 rounded-lg px-4 hover:translate-y-0 hover:shadow-none;
+    @apply border border-line hover:border-fg;
   }
 
   /* Below 16px, iPhones zoom in on a field, so phones keep that size. */
-  :where(.dashboard) .field {
-    @apply rounded-lg px-3 py-1.5 sm:text-sm;
+  .field {
+    @apply w-full rounded-lg border border-line bg-bg px-3 py-1.5 text-base outline-none transition-colors placeholder:text-muted focus:border-audio focus:ring-1 focus:ring-audio aria-[invalid=true]:border-danger sm:text-sm;
   }
 
   /* Grows with the text, so nothing is hidden in a small box. */
-  :where(.dashboard) textarea.field {
+  textarea.field {
     field-sizing: content;
     min-height: 3.75rem;
     max-height: 24rem;
@@ -115,101 +138,6 @@
   }
 }
 
-/* ---------- Animation ---------- */
-
-.stack-card {
-  position: relative;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(var(--delay, 0) * 1ms);
-  }
-
-  .letter {
-    animation: letter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(100ms + var(--i) * 30ms);
-  }
-
-  .marquee-track {
-    animation: marquee 45s linear infinite;
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  .pulse-x {
-    animation: pulse-x 2.4s ease-in-out infinite both;
-  }
-
-  .pulse-y {
-    animation: pulse-y 2.4s ease-in-out infinite both;
-  }
-
-  /* Project cards pin and stack where a whole card fits on the screen. */
-  @media (min-width: 1024px) and (min-height: 700px) {
-    .stack-card {
-      position: sticky;
-      top: calc(6rem + var(--index) * 0.9rem);
-      transform: scale(var(--scale, 1));
-      transform-origin: top;
-    }
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-
-@keyframes letter {
-  from {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(0.6em) rotate(8deg);
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes pulse-x {
-  0% {
-    left: 0;
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    left: 100%;
-    opacity: 0;
-  }
-}
-
-@keyframes pulse-y {
-  0% {
-    top: 0;
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
-}
-
 /* The light/dark switch grows as a circle from the button (ThemeToggle). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -220,13 +148,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-}
-
-@media print {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 

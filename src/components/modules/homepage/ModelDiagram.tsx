@@ -40,10 +40,13 @@ export default function ModelDiagram({
   pipeline: NonNullable<TResearch["pipeline"]>;
 }) {
   const box =
-    "relative flex flex-col justify-center rounded-2xl border bg-bg p-4 text-center";
+    "relative flex flex-col justify-center rounded-xl border bg-surface p-4 text-center";
 
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-flow-col md:grid-cols-[1fr_1.4fr_1.4fr_1.2fr] md:grid-rows-2 md:gap-x-10 md:gap-y-4">
+    <div
+      data-loops
+      className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-flow-col md:grid-cols-[1fr_1.4fr_1.4fr_1.2fr] md:grid-rows-2 md:gap-x-10 md:gap-y-4"
+    >
       {pipeline.streams.map(({ signal, input }, index) => (
         <div key={input} className={clsx(box, signals[signal].box)}>
           <p className={clsx("font-semibold", signals[signal].text)}>{input}</p>

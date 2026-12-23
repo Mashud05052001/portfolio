@@ -32,14 +32,14 @@ Measured on 3,174 unseen FakeAVCeleb v1.2 clips.
 
 ## About this website
 
-- Dark and light themes. The two accent colours come from my thesis: amber for the visual signal, aqua for the audio signal.
-- Scroll animations that switch off for visitors who prefer reduced motion.
+- Dark and light themes that start with the setting of the visitor's device. The moving wave and the research diagram show the two signals of my thesis: amber for the picture, aqua for the sound.
+- Scroll and hover animations made with CSS and a small script, without a library. They switch off for visitors who prefer reduced motion.
 - A contact form that saves each message and sends it by email. One device can send two messages per hour.
 - Pages for each project and article, with a sitemap and link previews.
 - A private [dashboard](#dashboard-add-info) for editing all the content.
 - A backup of the content in the code, so the site can be built even when the API is down.
 
-**Built with** Next.js 15 (App Router), React 18, TypeScript, Tailwind CSS, Framer Motion, Tiptap, React Hook Form and Zod. The content comes from a separate REST API made with Express.js and MongoDB.
+**Built with** Next.js 15 (App Router), React 18, TypeScript, Tailwind CSS, Tiptap, React Hook Form and Zod. The content comes from a separate REST API made with Express.js and MongoDB.
 
 ## Dashboard (`/add-info`)
 

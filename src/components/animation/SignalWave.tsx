@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 
 const LINES_PER_SIGNAL = 5;
 const STEP_PX = 6;
+/** About 30 pictures a second: smooth for a slow wave, and half the work. */
+const FRAME_MS = 30;
 
 /**
  * Two signals, "visual" and "audio", that start out of step on the left and
@@ -21,6 +23,7 @@ export default function SignalWave({ className }: { className?: string }) {
     let width = 0;
     let height = 0;
     let frame = 0;
+    let lastDraw = 0;
     let isVisible = false;
     let colors: string[] = [];
     let pointerX = -1000;
@@ -28,7 +31,7 @@ export default function SignalWave({ className }: { className?: string }) {
 
     const draw = (time: number) => {
       const t = time / 1000;
-      pointerX += (pointerTarget - pointerX) * 0.08;
+      pointerX += (pointerTarget - pointerX) * 0.16;
       context.clearRect(0, 0, width, height);
       context.lineWidth = 1.5;
 
@@ -56,11 +59,15 @@ export default function SignalWave({ className }: { className?: string }) {
     };
 
     const loop = (time: number) => {
-      draw(time);
+      if (time - lastDraw >= FRAME_MS) {
+        lastDraw = time;
+        draw(time);
+      }
       frame = requestAnimationFrame(loop);
     };
     const update = () => {
       cancelAnimationFrame(frame);
+      lastDraw = 0;
       if (reducedMotion.matches) draw(0);
       else if (isVisible) frame = requestAnimationFrame(loop);
     };

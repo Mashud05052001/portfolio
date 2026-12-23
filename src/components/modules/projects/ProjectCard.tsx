@@ -1,50 +1,57 @@
+import { cssVars } from "@/src/lib/motion";
 import { TProject } from "@/src/types";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import BrowserWindow from "../../shared/BrowserWindow";
+import TagList from "../../shared/TagList";
 import ProjectLinks from "./ProjectLinks";
+
+const COLUMNS = 2;
 
 type TProps = {
   project: TProject;
+  index: number;
   headingLevel: "h2" | "h3";
 };
 
 export default function ProjectCard({
   project,
+  index,
   headingLevel: Heading,
 }: TProps) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-      <div className="relative aspect-video overflow-hidden border-b border-line">
-        <Image
-          src={project.image}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+    <article
+      data-fx="card"
+      style={cssVars({ i: index % COLUMNS })}
+      className="card is-link"
+    >
+      <div className="window-area">
+        <div className="window-slide">
+          <BrowserWindow
+            url={project.live}
+            image={project.image}
+            sizes="(min-width: 768px) 45vw, 90vw"
+          />
+        </div>
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <Heading className="font-display text-xl font-semibold">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="transition-colors hover:text-visual"
-          >
-            {project.title}
-          </Link>
-        </Heading>
-        <p className="mt-2 text-sm leading-6 text-muted">
+      <div className="flex flex-1 flex-col gap-2.5 p-6 sm:px-[26px]">
+        <div className="flex items-center justify-between gap-3">
+          <Heading className="text-xl font-semibold">
+            {/* The link covers the whole card. */}
+            <Link
+              href={`/projects/${project.slug}`}
+              className="after:absolute after:inset-0 after:rounded-2xl"
+            >
+              {project.title}
+            </Link>
+          </Heading>
+          <ArrowUpRight aria-hidden className="card-arrow h-5 w-5 flex-none" />
+        </div>
+        <p className="flex-1 text-[15px] leading-relaxed text-body">
           {project.overview}
         </p>
-        <ul className="my-4 flex flex-wrap gap-2" aria-label="Technologies">
-          {project.tech.map((tech) => (
-            <li key={tech} className="chip">
-              {tech}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto">
-          <ProjectLinks project={project} />
-        </div>
+        <TagList tags={project.tech} className="my-1.5" />
+        <ProjectLinks project={project} />
       </div>
     </article>
   );

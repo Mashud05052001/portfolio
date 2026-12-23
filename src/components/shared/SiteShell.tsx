@@ -6,9 +6,10 @@ import {
 } from "@/src/lib/content";
 import Link from "next/link";
 import { ReactNode } from "react";
+import Letters from "../animation/Letters";
 import SignalWave from "../animation/SignalWave";
+import SiteMotion from "../animation/SiteMotion";
 import { Navbar } from "./Navbar";
-import ScrollToTop from "./ScrollToTop";
 
 /** The menu and footer around every page except the dashboard. */
 export default async function SiteShell({ children }: { children: ReactNode }) {
@@ -21,33 +22,45 @@ export default async function SiteShell({ children }: { children: ReactNode }) {
     <>
       <a
         href="#main"
-        className="primary-action sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60]"
+        className="btn btn-solid sr-only focus:not-sr-only focus:!fixed focus:left-4 focus:top-2 focus:z-[60] focus:!px-5 focus:!py-3"
       >
         Skip to content
       </a>
-      <div className="flex min-h-screen flex-col">
-        <Navbar items={navItems} resume={getResumeUrl(content)} />
+      <div className="site flex min-h-screen flex-col [counter-reset:section]">
+        <Navbar
+          name={content.profile.name}
+          items={navItems}
+          resume={getResumeUrl(content)}
+        />
         <main id="main" className="flex-grow">
           {children}
         </main>
-        <footer className="relative overflow-hidden border-t border-line">
+        <footer className="overflow-hidden pt-10">
+          <p aria-hidden className="wordmark wrap">
+            <Letters text={content.profile.name} className="big-letter" />
+          </p>
           <SignalWave className="h-32 w-full" />
-          <div className="section-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-8 text-sm text-muted">
-            <p>
-              © {new Date().getFullYear()} {content.profile.name}
-            </p>
-            <Link
-              href={DASHBOARD_PATH}
-              prefetch={false}
-              rel="nofollow"
-              className="transition-colors hover:text-fg"
-            >
-              Admin panel
-            </Link>
+          <div className="wrap">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line py-5 text-[13px] text-muted">
+              <p className="font-mono">
+                © {new Date().getFullYear()} {content.profile.name}
+              </p>
+              <Link
+                href={DASHBOARD_PATH}
+                prefetch={false}
+                rel="nofollow"
+                className="underline-link"
+              >
+                Admin panel
+              </Link>
+              <a href="#top" className="underline-link">
+                Back to top ↑
+              </a>
+            </div>
           </div>
         </footer>
       </div>
-      <ScrollToTop />
+      <SiteMotion />
     </>
   );
 }

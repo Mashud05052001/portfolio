@@ -1,21 +1,19 @@
 import { TProject } from "@/src/types";
-import { ExternalLink, Github } from "lucide-react";
 
 export default function ProjectLinks({ project }: { project: TProject }) {
   const links = [
-    { text: "Live demo", href: project.live, icon: ExternalLink },
+    { text: "Live demo", href: project.live },
     {
       text: project.githubServer ? "Client code" : "Code",
       href: project.githubClient,
-      icon: Github,
     },
-    { text: "Server code", href: project.githubServer, icon: Github },
+    { text: "Server code", href: project.githubServer },
   ];
 
   return (
-    <div className="flex flex-wrap gap-x-5 gap-y-2">
+    <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px] text-muted">
       {links.map(
-        ({ text, href, icon: Icon }) =>
+        ({ text, href }) =>
           href && (
             <a
               key={text}
@@ -23,12 +21,11 @@ export default function ProjectLinks({ project }: { project: TProject }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title}: ${text}`}
-              className="text-link"
+              className="underline-link relative z-10 py-1"
             >
-              <Icon className="h-4 w-4" />
-              {text}
+              {text} ↗
             </a>
-          )
+          ),
       )}
     </div>
   );

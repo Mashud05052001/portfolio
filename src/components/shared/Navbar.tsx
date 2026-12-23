@@ -1,37 +1,47 @@
 "use client";
 
+import { cssVars } from "@/src/lib/motion";
 import clsx from "clsx";
-import { FileText, Menu, X } from "lucide-react";
+import { Download } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import ScrollProgress from "../animation/ScrollProgress";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 type TProps = {
+  name: string;
   items: { id: string; label: string }[];
   resume: string;
 };
 
-export const Navbar = ({ items, resume }: TProps) => {
+export const Navbar = ({ name, items, resume }: TProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isStuck, setIsStuck] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+  const [pill, setPill] = useState({ translate: "0px", width: 0 });
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setIsStuck(window.scrollY > 8);
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setActiveId(null);
     if (pathname !== "/") return;
 
-    // A section is active while it crosses a line 30% down the screen.
+    // A section is active while it crosses a line 45% down the screen.
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActiveId(entry.target.id);
         }),
-      { rootMargin: "-30% 0px -70% 0px" },
+      { rootMargin: "-45% 0px -55% 0px" },
     );
     document
       .querySelectorAll("section[id]")
@@ -40,10 +50,12 @@ export const Navbar = ({ items, resume }: TProps) => {
     return () => observer.disconnect();
   }, [pathname]);
 
-  // Slide the highlight under the active link.
+  // Slide the pill under the active link.
   useEffect(() => {
     const link = navRef.current?.querySelector<HTMLElement>("[aria-current]");
-    if (link) setIndicator({ left: link.offsetLeft, width: link.offsetWidth });
+    if (link) {
+      setPill({ translate: `${link.offsetLeft}px`, width: link.offsetWidth });
+    }
   }, [activeId]);
 
   useEffect(() => {
@@ -57,92 +69,115 @@ export const Navbar = ({ items, resume }: TProps) => {
   }, [isMenuOpen]);
 
   const hasActiveLink = items.some(({ id }) => id === activeId);
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur-lg">
-      <div className="section-container flex h-[72px] items-center justify-between">
-        <Link href="/" aria-label="Home">
-          <Logo className="h-6 w-auto sm:h-7" />
+    <header className="topbar" data-stuck={isStuck} data-open={isMenuOpen}>
+      <div className="wrap flex h-16 items-center justify-between gap-3 sm:gap-6">
+        <Link
+          href="/"
+          aria-label="Home"
+          onClick={closeMenu}
+          className="brand flex items-center gap-3 whitespace-nowrap font-semibold tracking-tight"
+        >
+          <Logo className="h-6 w-auto" />
+          <span className="hidden sm:inline">{name}</span>
         </Link>
 
-        <nav
-          ref={navRef}
-          aria-label="Main"
-          className="relative hidden rounded-full border border-line bg-surface/60 p-1 lg:flex"
-        >
-          <span
-            aria-hidden
-            style={indicator}
-            className={clsx(
-              "absolute inset-y-1 rounded-full bg-fg transition-all duration-500 ease-out",
-              !hasActiveLink && "opacity-0",
-            )}
-          />
-          {items.map(({ id, label }) => (
-            <Link
-              key={id}
-              href={`/#${id}`}
-              aria-current={activeId === id ? "true" : undefined}
-              className={clsx(
-                "relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
-                activeId === id ? "text-bg" : "text-muted hover:text-fg",
-              )}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1">
-          <ThemeToggle />
-          <a
-            href={resume}
-            target="_blank"
-            rel="noreferrer"
-            className="secondary-action !h-11 !px-5"
+        <div className="flex items-center gap-7">
+          <nav
+            ref={navRef}
+            aria-label="Main"
+            className="relative hidden rounded-full border border-line bg-surface p-1 min-[1180px]:flex"
           >
-            <FileText className="h-4 w-4" />
-            Resume
-          </a>
-          <button
-            type="button"
-            className="icon-link lg:hidden"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setIsMenuOpen((open) => !open)}
-          >
-            {isMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-          </button>
-        </div>
-      </div>
-      <ScrollProgress />
-
-      {isMenuOpen && (
-        <nav
-          id="mobile-menu"
-          aria-label="Main"
-          className="absolute inset-x-0 top-full h-[calc(100dvh-73px)] overflow-y-auto bg-bg lg:hidden"
-        >
-          <div className="section-container flex flex-col py-8">
-            {items.map(({ id, label }, index) => (
+            <span
+              aria-hidden
+              style={{ ...pill, opacity: hasActiveLink ? 1 : undefined }}
+              className="nav-pill"
+            />
+            {items.map(({ id, label }) => (
               <Link
                 key={id}
                 href={`/#${id}`}
-                onClick={() => setIsMenuOpen(false)}
-                style={{ "--delay": index * 60 } as React.CSSProperties}
-                className="rise border-b border-line py-4 font-display text-3xl font-semibold"
+                aria-current={activeId === id ? "true" : undefined}
+                className={clsx(
+                  "relative rounded-full px-[13px] py-[5px] text-[15px] transition-colors duration-200",
+                  activeId === id ? "text-surface" : "text-body hover:text-fg",
+                )}
               >
                 {label}
               </Link>
             ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="icon-button" />
+            <a
+              href={resume}
+              target="_blank"
+              rel="noreferrer"
+              style={cssVars({ nudge: "0, 2px" })}
+              className="btn btn-solid btn-small"
+            >
+              Resume
+              <Download className="h-[15px] w-[15px]" />
+            </a>
+            <button
+              type="button"
+              className="icon-button min-[1180px]:hidden"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              <span
+                className="burger-line"
+                style={cssVars({ y: "-3.5px", turn: "45deg" })}
+              />
+              <span
+                className="burger-line"
+                style={cssVars({ y: "3.5px", turn: "-45deg" })}
+              />
+            </button>
           </div>
-        </nav>
-      )}
+        </div>
+      </div>
+      <div aria-hidden className="progress" />
+
+      {/* A click next to the menu closes it. Escape does the same. */}
+      <div
+        aria-hidden
+        className="menu-shade min-[1180px]:hidden"
+        onClick={closeMenu}
+      />
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        className="mobile-menu min-[1180px]:hidden"
+      >
+        <div className="wrap divide-y divide-line pb-6 pt-1">
+          {items.map(({ id, label }, index) => (
+            <Link
+              key={id}
+              href={`/#${id}`}
+              onClick={closeMenu}
+              style={cssVars({ i: index })}
+              className={clsx(
+                "flex items-baseline gap-3.5 py-3 text-[clamp(26px,7vw,36px)] font-semibold leading-tight tracking-tight hover:text-accent",
+                activeId === id && "text-accent",
+              )}
+            >
+              <span
+                aria-hidden
+                className="w-6 font-mono text-xs font-normal tracking-normal text-muted"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {label}
+            </Link>
+          ))}
+        </div>
+      </nav>
     </header>
   );
 };

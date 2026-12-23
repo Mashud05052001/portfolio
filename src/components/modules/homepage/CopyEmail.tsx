@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -18,13 +17,18 @@ export default function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <button type="button" onClick={copy} className="secondary-action">
-      {isCopied ? (
-        <Check className="h-4 w-4 text-audio" />
-      ) : (
-        <Copy className="h-4 w-4" />
-      )}
-      <span aria-live="polite">{isCopied ? "Copied" : "Copy email"}</span>
+    <button
+      type="button"
+      onClick={copy}
+      className="btn btn-solid max-w-full select-text max-sm:!px-4"
+    >
+      <span className="truncate">{email}</span>
+      <span
+        aria-live="polite"
+        className="border-l border-current pl-3 text-[13px] opacity-80"
+      >
+        {isCopied ? "Copied" : "Copy email"}
+      </span>
     </button>
   );
 }

@@ -1,62 +1,28 @@
+import { cssVars } from "@/src/lib/motion";
 import { TSectionProps } from "@/src/types";
-import Image from "next/image";
 import CountUp from "../../animation/CountUp";
-import Reveal from "../../animation/Reveal";
 
 export default function Stats({ content }: TSectionProps) {
   const { stats } = content.profile;
-  const skillsWithIcon = content["skill-group"]
-    .flatMap((group) => group.skills)
-    .filter((skill) => skill.image);
-
-  if (!stats.length && !skillsWithIcon.length) return null;
+  if (!stats.length) return null;
 
   return (
-    <div className="border-y border-line bg-surface/50">
-      {stats.length > 0 && (
-        <dl className="section-container grid gap-x-6 gap-y-8 py-12 sm:grid-cols-3">
-          {stats.map((stat, index) => (
-            <Reveal
-              key={stat.label}
-              delay={index * 0.08}
-              className="flex flex-col-reverse justify-end"
-            >
-              <dt className="mt-2 text-sm leading-6 text-muted">
-                {stat.label}
-              </dt>
-              <dd className="font-display text-4xl font-bold tracking-tight lg:text-5xl">
-                <CountUp value={stat.value} />
-              </dd>
-            </Reveal>
-          ))}
-        </dl>
-      )}
-
-      {/* Decorative: the same skills are listed in the Skills section. */}
-      {skillsWithIcon.length > 0 && (
+    <dl className="wrap grid gap-x-8 pb-16 pt-6 sm:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] sm:pb-24 sm:pt-12">
+      {stats.map((stat, index) => (
         <div
-          aria-hidden
-          className="marquee overflow-hidden border-t border-line py-5 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]"
+          key={stat.label}
+          data-fx="rise"
+          style={cssVars({ i: index })}
+          className="flex flex-col-reverse justify-end gap-1.5 border-t border-line py-8"
         >
-          <div className="marquee-track flex w-max">
-            {[...skillsWithIcon, ...skillsWithIcon].map((skill, index) => (
-              <span
-                key={index}
-                className="flex items-center gap-2.5 pr-10 text-sm font-medium text-muted"
-              >
-                <Image
-                  src={skill.image!}
-                  alt=""
-                  width={24}
-                  height={24}
-                  className="h-6 w-6 dark:rounded dark:bg-white dark:p-0.5"
-                />
-                {skill.name}
-              </span>
-            ))}
-          </div>
+          <dt className="max-w-[32ch] text-balance text-[15px] text-muted">
+            {stat.label}
+          </dt>
+          <dd className="text-[clamp(44px,5vw,64px)] font-semibold leading-none tracking-[-0.045em]">
+            <CountUp value={stat.value} />
+          </dd>
         </div>
-      )}
-    </div>
+      ))}
+    </dl>
   );
 }

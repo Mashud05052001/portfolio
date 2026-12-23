@@ -36,14 +36,14 @@ export default async function OpengraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: 80,
-          background: "#0a1020",
+          background: "#0b0b0c",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", width: 660 }}>
-          <div style={{ fontSize: 72, lineHeight: 1.1, color: "#f0f4fc" }}>
+          <div style={{ fontSize: 72, lineHeight: 1.1, color: "#fafaf9" }}>
             {profile.name}
           </div>
-          <div style={{ fontSize: 34, marginTop: 28, color: "#ffb454" }}>
+          <div style={{ fontSize: 34, marginTop: 28, color: "#8ea6ff" }}>
             {profile.headline}
           </div>
         </div>

@@ -1,3 +1,4 @@
+import DashboardTheme from "@/src/components/admin/DashboardTheme";
 import ResetForm from "@/src/components/admin/ResetForm";
 import { Metadata } from "next";
 
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ResetForm />;
+  return (
+    <DashboardTheme>
+      <ResetForm />
+    </DashboardTheme>
+  );
 }

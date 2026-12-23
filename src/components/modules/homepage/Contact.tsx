@@ -1,6 +1,7 @@
 import { TSectionProps } from "@/src/types";
-import { Github, Linkedin, MapPin, Phone } from "lucide-react";
-import Reveal from "../../animation/Reveal";
+import Letters from "../../animation/Letters";
+import RollText from "../../shared/RollText";
+import { SectionNumber } from "../../shared/Section";
 import ContactForm from "./ContactForm";
 import CopyEmail from "./CopyEmail";
 
@@ -8,75 +9,70 @@ export default function Contact({ section, content }: TSectionProps) {
   const { profile } = content;
   const links = [
     {
-      icon: Phone,
       text: profile.phone,
       href: profile.phone && `tel:${profile.phone.replace(/[^\d+]/g, "")}`,
     },
-    { icon: Linkedin, text: "LinkedIn", href: profile.linkedin },
-    { icon: Github, text: "GitHub", href: profile.github },
+    { text: "LinkedIn ↗", href: profile.linkedin },
+    { text: "GitHub ↗", href: profile.github },
   ];
 
   return (
     <section
       id={section.id}
       aria-labelledby="contact-me-title"
-      className="section-container py-20 sm:py-32"
+      className="numbered wrap"
     >
-      <Reveal>
+      <div data-fx="rule" className="rule" />
+      <div className="flex flex-col items-center gap-6 pb-12 pt-20 text-center sm:pt-28">
+        <SectionNumber section={section} />
         <h2
           id="contact-me-title"
-          className="max-w-4xl font-display text-5xl font-extrabold leading-none tracking-tight sm:text-7xl lg:text-8xl"
+          aria-label={section.title}
+          data-fx="letters"
+          data-lean
+          className="max-w-[16ch] text-balance text-[clamp(2.75rem,7.4vw,6.5rem)] font-semibold leading-none tracking-[-0.05em]"
         >
-          {section.title}
+          <Letters text={section.title} className="big-letter" />
         </h2>
-      </Reveal>
-      <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <Reveal>
-          <p className="max-w-md text-lg leading-8 text-muted">
+        {section.lead && (
+          <p data-fx="rise" className="max-w-[46ch] text-pretty text-body">
             {section.lead}
           </p>
-          <p className="mb-5 mt-8">
-            <a
-              href={`mailto:${profile.email}`}
-              className="break-words font-display text-xl font-semibold underline decoration-visual decoration-2 underline-offset-8 transition-colors hover:text-visual sm:text-2xl"
-            >
-              {profile.email}
-            </a>
-          </p>
+        )}
+        <div
+          data-fx="rise"
+          className="flex max-w-full flex-wrap justify-center gap-3 pt-2"
+        >
           <CopyEmail email={profile.email} />
-          <ul className="mt-8 space-y-1">
-            {links.map(
-              ({ icon: Icon, text, href }) =>
-                href && (
-                  <li key={text}>
-                    <a
-                      href={href}
-                      {...(href.startsWith("http") && {
-                        target: "_blank",
-                        rel: "noreferrer",
-                      })}
-                      className="inline-flex items-center gap-3 py-2 transition-colors hover:text-visual"
-                    >
-                      <Icon className="h-5 w-5 shrink-0" />
-                      {text}
-                    </a>
-                  </li>
-                ),
-            )}
-            {profile.location && (
-              <li className="flex items-center gap-3 py-2">
-                <MapPin className="h-5 w-5 shrink-0" />
-                {profile.location}
-              </li>
-            )}
-          </ul>
-        </Reveal>
-        <Reveal
-          delay={0.1}
-          className="rounded-3xl border border-line bg-surface p-6 sm:p-8"
+          {links.map(
+            ({ text, href }) =>
+              text &&
+              href && (
+                <a
+                  key={text}
+                  href={href}
+                  {...(href.startsWith("http") && {
+                    target: "_blank",
+                    rel: "noreferrer",
+                  })}
+                  className="btn btn-line"
+                >
+                  <RollText text={text} />
+                </a>
+              ),
+          )}
+        </div>
+        {profile.location && (
+          <p data-fx="rise" className="font-mono text-[13px] text-muted">
+            {profile.location}
+          </p>
+        )}
+        <div
+          data-fx="rise"
+          className="card mt-8 w-full max-w-2xl p-6 text-left sm:p-8"
         >
           <ContactForm email={profile.email} />
-        </Reveal>
+        </div>
       </div>
     </section>
   );

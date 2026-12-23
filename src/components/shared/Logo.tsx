@@ -15,7 +15,7 @@ export default function Logo({ className }: { className?: string }) {
         d="M9 91 29 9 51 60 73 9 93 91M182 91 202 9 224 60 246 9 266 91"
       />
       <path
-        className="stroke-visual"
+        className="stroke-accent"
         d="M118 9H138A23 23 0 0 1 138 55H118V91M140 55 159 91"
       />
     </svg>

@@ -1,36 +1,31 @@
 import { TSectionProps } from "@/src/types";
 import Section from "../../shared/Section";
-import Timeline from "./Timeline";
+import TagList from "../../shared/TagList";
+import EntryList from "./EntryList";
 
 export default function Experience({ section, content }: TSectionProps) {
-  const items = content.experience.map((item) => ({
-    id: item._id,
-    period: item.period,
-    title: item.designation,
-    place: [item.company, item.location].filter(Boolean).join(", "),
-    children: (
-      <>
-        {item.description && (
-          <p className="mt-2 max-w-3xl whitespace-pre-line leading-7 text-muted">
-            {item.description}
-          </p>
-        )}
-        {item.technologies && item.technologies.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-            {item.technologies.map((tech) => (
-              <li key={tech} className="chip">
-                {tech}
-              </li>
-            ))}
-          </ul>
-        )}
-      </>
-    ),
-  }));
+  const items = content.experience.map((item) => {
+    const { description, technologies = [] } = item;
+
+    return {
+      id: item._id,
+      title: item.designation,
+      place: [item.company, item.location].filter(Boolean).join(", "),
+      period: item.period,
+      details: (description || technologies.length > 0) && (
+        <>
+          {description}
+          {technologies.length > 0 && (
+            <TagList tags={technologies} className="mt-4" />
+          )}
+        </>
+      ),
+    };
+  });
 
   return (
-    <Section section={section}>
-      <Timeline items={items} />
+    <Section section={section} isSplit>
+      <EntryList items={items} />
     </Section>
   );
 }

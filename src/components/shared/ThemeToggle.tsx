@@ -5,7 +5,11 @@ import { useTheme } from "next-themes";
 import { MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({
+  className = "icon-link",
+}: {
+  className?: string;
+}) {
   const { resolvedTheme, setTheme } = useTheme();
 
   const toggle = (event: MouseEvent<HTMLButtonElement>) => {
@@ -53,7 +57,7 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      className="icon-link"
+      className={className}
       aria-label="Switch between light and dark mode"
       onClick={toggle}
     >

@@ -1,6 +1,7 @@
 import SiteShell from "@/src/components/shared/SiteShell";
 import { getContent } from "@/src/lib/content";
 import { Metadata } from "next";
+import { ThemeProvider } from "next-themes";
 import { ReactNode } from "react";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,5 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
-  return <SiteShell>{children}</SiteShell>;
+  return (
+    // Starts with the setting of the visitor's device. The dashboard remembers
+    // its own choice, so the two don't change each other.
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      storageKey="site-theme"
+    >
+      <SiteShell>{children}</SiteShell>
+    </ThemeProvider>
+  );
 }

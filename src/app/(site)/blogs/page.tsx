@@ -1,5 +1,6 @@
 import { BlogCard } from "@/src/components/modules/blogs/BlogCard";
 import BackLink from "@/src/components/shared/BackLink";
+import Heading from "@/src/components/shared/Heading";
 import { getContent, isSectionVisible } from "@/src/lib/content";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -18,15 +19,22 @@ export default async function Page() {
   if (!isSectionVisible(content, "blogs")) notFound();
 
   const { blog: blogs, sections } = content;
-  const title = sections.find(({ id }) => id === "blogs")?.title;
+  const title = sections.find(({ id }) => id === "blogs")?.title ?? "";
 
   return (
-    <div className="section-container py-12 sm:py-16">
+    <div className="wrap py-12 sm:py-20">
       <BackLink href="/#blogs" text="Home" />
-      <h1 className="page-heading mb-10">{title}</h1>
-      <div className="space-y-10">
-        {blogs.map((blog) => (
-          <BlogCard blog={blog} headingLevel="h2" key={blog._id} />
+      <div className="mb-12 mt-6">
+        <Heading as="h1" text={title} />
+      </div>
+      <div className="cards grid gap-6 md:grid-cols-2">
+        {blogs.map((blog, index) => (
+          <BlogCard
+            blog={blog}
+            index={index}
+            headingLevel="h2"
+            key={blog._id}
+          />
         ))}
       </div>
     </div>

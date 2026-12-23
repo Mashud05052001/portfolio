@@ -1,40 +1,42 @@
+import { cssVars } from "@/src/lib/motion";
 import { TSectionProps } from "@/src/types";
 import Image from "next/image";
-import Reveal from "../../animation/Reveal";
 import Section from "../../shared/Section";
+
+const COLUMNS = 3;
 
 export default function Skills({ section, content }: TSectionProps) {
   return (
     <Section section={section}>
-      <div className="border-b border-line">
-        {content["skill-group"].map((group) => (
-          <Reveal
+      <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {content["skill-group"].map((group, index) => (
+          <div
             key={group._id}
-            className="grid gap-4 border-t border-line py-6 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-8"
+            data-fx="rise"
+            style={cssVars({ i: index % COLUMNS })}
+            className="border-t border-line pt-5"
           >
-            <h3 className="font-display text-xl font-semibold">
-              {group.title}
-            </h3>
-            <ul className="flex flex-wrap gap-2.5">
+            <h3 className="text-[15px] font-semibold">{group.title}</h3>
+            <ul className="mt-3.5 flex flex-wrap gap-x-[18px] gap-y-2 text-body">
               {group.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="inline-flex h-10 items-center gap-2.5 rounded-full border border-line bg-surface px-4 text-sm font-medium transition duration-300 hover:-translate-y-1 hover:border-audio"
+                  className="skill inline-flex items-center gap-2"
                 >
                   {skill.image && (
                     <Image
                       src={skill.image}
                       alt=""
-                      width={20}
-                      height={20}
-                      className="h-5 w-5 dark:rounded dark:bg-white dark:p-0.5"
+                      width={18}
+                      height={18}
+                      className="h-[18px] w-[18px] dark:rounded dark:bg-white dark:p-0.5"
                     />
                   )}
                   {skill.name}
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         ))}
       </div>
     </Section>

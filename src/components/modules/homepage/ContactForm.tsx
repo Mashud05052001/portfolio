@@ -67,14 +67,17 @@ export default function ContactForm({ email }: { email: string }) {
         const fieldProps = {
           ...register(name),
           id: name,
-          className: "field",
+          className: "input",
           "aria-invalid": Boolean(error),
           "aria-describedby": error ? `${name}-error` : undefined,
         };
 
         return (
           <div key={name}>
-            <label htmlFor={name} className="mb-2 block text-sm font-semibold">
+            <label
+              htmlFor={name}
+              className="mb-1.5 block text-[15px] font-medium"
+            >
               {label}
             </label>
             {type === "textarea" ? (
@@ -103,7 +106,7 @@ export default function ContactForm({ email }: { email: string }) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="primary-action w-full disabled:opacity-60 sm:w-auto"
+        className="btn btn-solid w-full disabled:opacity-60 sm:w-auto"
       >
         <Send className="h-4 w-4" />
         {isSubmitting ? "Sending…" : "Send message"}

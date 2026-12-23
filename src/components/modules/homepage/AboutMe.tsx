@@ -1,7 +1,6 @@
+import { cssVars } from "@/src/lib/motion";
 import { TSectionProps } from "@/src/types";
 import { BrainCircuit, Code2, Terminal } from "lucide-react";
-import Reveal from "../../animation/Reveal";
-import ScrollFillText from "../../animation/ScrollFillText";
 import Section from "../../shared/Section";
 
 const highlightIcons = {
@@ -13,37 +12,37 @@ const highlightIcons = {
 export default function AboutMe({ section, content }: TSectionProps) {
   const { profile } = content;
   const [opening, ...rest] = profile.about;
+  const words = opening.split(/\s+/);
 
   return (
-    <Section section={section}>
-      <ScrollFillText
-        text={opening}
-        className="max-w-5xl font-display text-2xl font-medium leading-snug sm:text-4xl sm:leading-snug"
-      />
+    <Section section={section} isSplit>
+      {/* The words take on their colour one by one while scrolling. */}
+      <p className="fill text-pretty text-[clamp(1.5rem,2.5vw,2rem)] font-medium leading-[1.32] tracking-[-0.02em]">
+        {words.map((word, index) => (
+          <span key={index} style={cssVars({ at: index / words.length })}>
+            {word}{" "}
+          </span>
+        ))}
+      </p>
       {rest.map((paragraph) => (
-        <Reveal key={paragraph} className="mt-8 max-w-2xl">
-          <p className="text-lg leading-8 text-muted">{paragraph}</p>
-        </Reveal>
+        <p
+          key={paragraph}
+          data-fx="rise"
+          className="mt-6 max-w-[64ch] text-pretty text-body"
+        >
+          {paragraph}
+        </p>
       ))}
       {profile.highlights.length > 0 && (
-        <ul className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
-          {profile.highlights.map((highlight, index) => {
-            const Icon = highlightIcons[highlight.icon];
+        <ul className="mt-10 grid gap-x-8 gap-y-8 border-t border-line pt-7 sm:grid-cols-3">
+          {profile.highlights.map(({ icon, title, description }, index) => {
+            const Icon = highlightIcons[icon];
 
             return (
-              <li key={highlight.title}>
-                <Reveal
-                  delay={index * 0.1}
-                  className="border-t border-line pt-6"
-                >
-                  <Icon className="h-6 w-6 text-visual" />
-                  <h3 className="mt-4 font-display text-xl font-semibold">
-                    {highlight.title}
-                  </h3>
-                  <p className="mt-2 leading-7 text-muted">
-                    {highlight.description}
-                  </p>
-                </Reveal>
+              <li key={title} data-fx="rise" style={cssVars({ i: index })}>
+                <Icon className="h-5 w-5 text-accent" />
+                <h3 className="mt-3 font-semibold">{title}</h3>
+                <p className="mt-1 text-[15px] text-body">{description}</p>
               </li>
             );
           })}
