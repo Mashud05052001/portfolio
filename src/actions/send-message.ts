@@ -1,47 +1,65 @@
 "use server";
 
-import { getContent } from "@/src/lib/content";
+import envConfig from "@/src/config/envConfig";
+import { getProxyHeaders } from "@/src/lib/proxy-headers";
 import { contactMeEmailSchema } from "@/src/schema/contact-email.schema";
-import nodemailer from "nodemailer";
+import { cookies, headers } from "next/headers";
 
-export type TSendResult = "sent" | "failed" | "not-configured";
+export type TSendResult =
+  | { status: "sent" | "failed" | "not-configured" }
+  /** Too many messages. The text says when the next one is possible. */
+  | { status: "limited"; message: string };
 
-/** Emails a contact form message to the portfolio owner. */
+const DEVICE_COOKIE = "device";
+const TIMEOUT_MS = 20000;
+
+/** The random id of this browser, for the limit on messages. */
+const getDevice = async () => {
+  const store = await cookies();
+  const saved = store.get(DEVICE_COOKIE)?.value;
+  if (saved) return saved;
+
+  const device = crypto.randomUUID();
+  store.set(DEVICE_COOKIE, device, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 365 * 24 * 60 * 60,
+  });
+  return device;
+};
+
+/** Hands a contact form message to the API, which saves and emails it. */
 export async function sendMessage(data: unknown): Promise<TSendResult> {
-  const user = process.env.CONTACT_EMAIL_USER;
-  // Google shows the password in groups of four, but the spaces are not part of it.
-  const pass = process.env.CONTACT_EMAIL_APP_PASSWORD?.replace(/\s/g, "");
-  if (!user || !pass) return "not-configured";
+  const proxyHeaders = getProxyHeaders(await headers());
+  if (!envConfig.baseAPI || !proxyHeaders["x-proxy-secret"]) {
+    return { status: "not-configured" };
+  }
 
   const parsed = contactMeEmailSchema.safeParse(data);
-  if (!parsed.success) return "failed";
+  if (!parsed.success) return { status: "failed" };
 
-  const { name, email, message, website } = parsed.data;
+  const { website, ...message } = parsed.data;
   // People can't see this field, so only a spam bot fills it in.
-  if (website) return "sent";
+  if (website) return { status: "sent" };
 
   try {
-    const { profile } = await getContent();
-    await nodemailer
-      .createTransport({
-        host: "smtp.gmail.com",
-        port: 465,
-        secure: true,
-        auth: { user, pass },
-        connectionTimeout: 8000,
-        greetingTimeout: 8000,
-        socketTimeout: 8000,
-      })
-      .sendMail({
-        from: { name: "Portfolio contact form", address: user },
-        to: profile.email,
-        replyTo: { name, address: email },
-        subject: `Portfolio message from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-      });
-    return "sent";
+    const response = await fetch(`${envConfig.baseAPI}/contact`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...proxyHeaders },
+      body: JSON.stringify({ ...message, device: await getDevice() }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (response.ok) return { status: "sent" };
+
+    const result = await response.json();
+    if (response.status === 429) {
+      return { status: "limited", message: result.message };
+    }
+    throw new Error(`The API responded ${response.status}: ${result.message}`);
   } catch (error) {
     console.error("Could not send the contact message:", error);
-    return "failed";
+    return { status: "failed" };
   }
 }

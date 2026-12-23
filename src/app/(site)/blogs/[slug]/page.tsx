@@ -1,6 +1,6 @@
 import BackLink from "@/src/components/shared/BackLink";
 import HtmlDescription from "@/src/components/shared/HtmlDescription";
-import { getContent } from "@/src/lib/content";
+import { getContent, isSectionVisible } from "@/src/lib/content";
 import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -11,8 +11,9 @@ type TProps = {
 
 const findBlog = async (params: TProps["params"]) => {
   const { slug } = await params;
-  const { blog } = await getContent();
-  return blog.find((item) => item.slug === slug) ?? notFound();
+  const content = await getContent();
+  if (!isSectionVisible(content, "blogs")) notFound();
+  return content.blog.find((item) => item.slug === slug) ?? notFound();
 };
 
 export async function generateStaticParams() {

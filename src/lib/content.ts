@@ -14,7 +14,10 @@ const REQUEST_TIMEOUT_MS = 8000;
 const fetchContent = async (): Promise<TContent> => {
   if (!envConfig.baseAPI) throw new Error("NEXT_PUBLIC_BASE_API is not set");
 
+  const secret = process.env.API_PROXY_SECRET;
   const response = await fetch(`${envConfig.baseAPI}/content`, {
+    // Leaves the website itself out of the API's limit on requests.
+    headers: secret ? { "x-proxy-secret": secret } : undefined,
     next: { revalidate: REVALIDATE_SECONDS, tags: [CONTENT_TAG] },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
@@ -67,6 +70,10 @@ export const getVisibleSections = (content: TContent) =>
     const list = sectionLists[id as keyof typeof sectionLists];
     return isVisible && (!list || content[list].length > 0);
   });
+
+/** Hiding a section, or emptying its list, also hides its own pages. */
+export const isSectionVisible = (content: TContent, id: TSectionId) =>
+  getVisibleSections(content).some((section) => section.id === id);
 
 /** The uploaded resume, or the PDF that comes with the website. */
 export const getResumeUrl = ({ profile }: TContent) =>

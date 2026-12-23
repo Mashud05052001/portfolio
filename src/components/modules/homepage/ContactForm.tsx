@@ -39,15 +39,21 @@ export default function ContactForm({ email }: { email: string }) {
   };
 
   const onSubmit = async (data: TContactForm) => {
-    const result = await sendMessage(data).catch(() => "failed" as const);
+    const result = await sendMessage(data).catch(() => ({
+      status: "failed" as const,
+    }));
 
-    if (result === "sent") {
+    if (result.status === "sent") {
       reset();
       toast.success("Message sent. Thank you, I’ll reply by email.");
-    } else if (result === "not-configured") {
+    } else if (result.status === "not-configured") {
       openEmailApp(data);
     } else {
-      toast.error("Your message couldn’t be sent.", {
+      const text =
+        result.status === "limited"
+          ? result.message
+          : "Your message couldn’t be sent.";
+      toast.error(text, {
         duration: 15000,
         action: { label: "Use email app", onClick: () => openEmailApp(data) },
       });

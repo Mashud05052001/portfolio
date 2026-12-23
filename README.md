@@ -34,7 +34,7 @@ Measured on 3,174 unseen FakeAVCeleb v1.2 clips.
 
 - Dark and light themes. The two accent colours come from my thesis: amber for the visual signal, aqua for the audio signal.
 - Scroll animations that switch off for visitors who prefer reduced motion.
-- A contact form that sends messages by email.
+- A contact form that saves each message and sends it by email. One device can send two messages per hour.
 - Pages for each project and article, with a sitemap and link previews.
 - A private [dashboard](#dashboard-add-info) for editing all the content.
 - A backup of the content in the code, so the site can be built even when the API is down.
@@ -51,8 +51,10 @@ All content of the website is edited at `/add-info`, without touching the code. 
 | Page sections | Order, titles and menu names of the homepage sections, and which ones are shown |
 | Projects, Writing | Text with formatting, links and a cover image. Each item gets its own page |
 | Research, Skills, Experience, Education, Awards, Leadership, Languages | The entries of each section |
+| Messages | Read and delete the messages from the contact form |
+| Backups | Make a backup of the content or go back to an older one. One is made automatically every day |
 
-Entries can be added, edited, reordered and deleted. A deleted entry can be restored. A saved change appears on the website right away.
+Entries can be added, edited, reordered and deleted. A deleted entry can be restored, or deleted forever. A saved change appears on the website right away. When Projects or Writing is hidden, its pages are hidden too.
 
 **How the login is protected**
 
@@ -60,7 +62,8 @@ Entries can be added, edited, reordered and deleted. A deleted entry can be rest
 - A login lasts one hour and can not be extended. The top bar shows the time left.
 - The access token works for one minute and is kept in memory only. It is renewed with a cookie that scripts can not read.
 - Closing the browser or logging out ends the session.
-- Five wrong passwords block a visitor for 15 minutes.
+- After five tries, a visitor has to wait 15 minutes. There is also a limit for all visitors together.
+- A login from a new browser sends an email to the admin.
 
 If the hour ends while something is being edited, the text is still there after the next login.
 
@@ -83,18 +86,16 @@ Without the API, the site shows the backup content and everything except the das
 | Variable | Needed for |
 | --- | --- |
 | `NEXT_PUBLIC_BASE_API` | The address of the portfolio API, ending in `/api` |
-| `API_PROXY_SECRET` | The same text as `PROXY_SECRET` of the API, so the login limit counts each visitor separately |
+| `API_PROXY_SECRET` | The same text as `PROXY_SECRET` of the API, so the API accepts contact form messages and counts each visitor separately |
 | `NEXT_PUBLIC_SITE_URL` | The address of the live site, for link previews and the sitemap. On Vercel it is found automatically |
-| `CONTACT_EMAIL_USER` | The Gmail address that sends contact form messages |
-| `CONTACT_EMAIL_APP_PASSWORD` | A Google app password for that address |
 
-Without the two contact variables, the form opens the visitor's email app instead.
+The Gmail account that sends the contact form messages is set in the API. When it can not send, the form offers the visitor's email app instead.
 
 ## Where things are
 
 ```text
 src/
-├── actions/      Sends the contact form message, refreshes the site after an edit
+├── actions/      Passes the contact form message to the API, refreshes the site after an edit
 ├── app/(site)/   The public pages
 ├── app/add-info/ The dashboard
 ├── components/   Page sections, dashboard parts and animations

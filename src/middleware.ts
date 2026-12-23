@@ -1,4 +1,5 @@
 import envConfig from "@/src/config/envConfig";
+import { getProxyHeaders } from "@/src/lib/proxy-headers";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
@@ -16,16 +17,9 @@ export function middleware(request: NextRequest) {
   const headers = new Headers(request.headers);
   headers.delete("x-client-ip");
   headers.delete("x-proxy-secret");
-
-  // Lets the backend count login attempts per visitor.
-  const secret = process.env.API_PROXY_SECRET;
-  const clientIp =
-    request.headers.get("x-real-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0].trim();
-  if (secret && clientIp) {
-    headers.set("x-proxy-secret", secret);
-    headers.set("x-client-ip", clientIp);
-  }
+  Object.entries(getProxyHeaders(request.headers)).forEach(([name, value]) =>
+    headers.set(name, value),
+  );
 
   const path = request.nextUrl.pathname.replace(/^\/api/, "");
   const url = new URL(`${envConfig.baseAPI}${path}${request.nextUrl.search}`);

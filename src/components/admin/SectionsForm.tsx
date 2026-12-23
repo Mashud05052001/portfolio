@@ -142,7 +142,8 @@ export default function SectionsForm() {
       <h1 className="font-display text-2xl font-bold">Page sections</h1>
       <p className="mb-4 mt-1 text-sm text-muted">
         The order here is the order on the homepage. A section without any
-        content stays hidden.
+        content stays hidden. Hiding Projects or Writing also hides their own
+        pages.
       </p>
       {data ? (
         <SectionList sections={data} />

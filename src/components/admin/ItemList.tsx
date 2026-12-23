@@ -66,6 +66,14 @@ export default function ItemList({ type }: { type: string }) {
       if (oldOrder) await saveOrder(oldOrder).catch(() => {});
     });
 
+  const removeForever = (item: TItem) => {
+    if (!window.confirm(`Delete ${getTitle(item)} forever?`)) return;
+
+    run(`${getTitle(item)} deleted forever`, () =>
+      api("DELETE", `${type}/${item._id}/forever`),
+    );
+  };
+
   const remove = (item: TItem) =>
     run(
       `${getTitle(item)} deleted`,
@@ -159,9 +167,11 @@ export default function ItemList({ type }: { type: string }) {
             {deleted.data.data.map((item) => (
               <li
                 key={item._id}
-                className="flex items-center justify-between gap-4 border-t border-line py-1.5"
+                className="flex items-center gap-1 border-t border-line py-1.5"
               >
-                <span className="min-w-0 truncate">{getTitle(item)}</span>
+                <span className="mr-auto min-w-0 truncate">
+                  {getTitle(item)}
+                </span>
                 <button
                   type="button"
                   aria-label={`Restore ${getTitle(item)}`}
@@ -170,6 +180,15 @@ export default function ItemList({ type }: { type: string }) {
                   onClick={() => restore(item)}
                 >
                   Restore
+                </button>
+                <button
+                  type="button"
+                  className="icon-link shrink-0 hover:text-danger disabled:opacity-30"
+                  aria-label={`Delete ${getTitle(item)} forever`}
+                  disabled={isBusy || isMoved}
+                  onClick={() => removeForever(item)}
+                >
+                  <Trash2 className="h-4 w-4" />
                 </button>
               </li>
             ))}

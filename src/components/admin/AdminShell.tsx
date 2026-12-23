@@ -27,6 +27,8 @@ const navItems = [
     href: `${DASHBOARD_PATH}/${type}`,
     label: plural,
   })),
+  { href: `${DASHBOARD_PATH}/messages`, label: "Messages" },
+  { href: `${DASHBOARD_PATH}/backups`, label: "Backups" },
 ];
 
 /** `ended` is a session that ran out while the dashboard was open. */

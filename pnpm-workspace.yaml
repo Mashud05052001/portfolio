@@ -1,0 +1,5 @@
+# Settings for pnpm 10 and newer. Older versions read them from package.json.
+packages:
+  - "."
+overrides:
+  "next>postcss": "^8.5.23"

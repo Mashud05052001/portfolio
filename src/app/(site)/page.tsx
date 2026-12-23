@@ -14,7 +14,11 @@ import Stats from "@/src/components/modules/homepage/Stats";
 import { siteConfig } from "@/src/config/site";
 import { getContent, getVisibleSections } from "@/src/lib/content";
 import { TSectionId, TSectionProps } from "@/src/types";
+import { Metadata } from "next";
 import { ComponentType } from "react";
+
+/** Tells search engines the one main address of the homepage. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const sectionComponents: Record<TSectionId, ComponentType<TSectionProps>> = {
   stats: Stats,
