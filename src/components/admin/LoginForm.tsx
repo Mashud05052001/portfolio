@@ -1,6 +1,9 @@
-import { getErrorMessage, login } from "@/src/lib/admin-api";
-import { FormEvent, useState } from "react";
-import Logo from "../shared/Logo";
+import { startLogin } from "@/src/lib/admin-api";
+import { useSubmit } from "@/src/lib/use-submit";
+import { useCallback, useState } from "react";
+import AuthCard, { AuthField, AuthSubmit } from "./AuthCard";
+import CodeForm from "./CodeForm";
+import ForgotForm from "./ForgotForm";
 
 type TProps = {
   note?: string;
@@ -12,74 +15,54 @@ export default function LoginForm({
   note = "You stay logged in for one hour.",
   onLogin,
 }: TProps) {
-  const [error, setError] = useState("");
-  const [isBusy, setIsBusy] = useState(false);
+  const [step, setStep] = useState<"password" | "code" | "forgot">("password");
+  const [codeEndsAt, setCodeEndsAt] = useState(0);
+  const showPassword = useCallback(() => setStep("password"), []);
 
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-
-    setIsBusy(true);
-    setError("");
-    try {
-      onLogin(
-        await login(String(form.get("email")), String(form.get("password"))),
-      );
-    } catch (failure) {
-      setError(getErrorMessage(failure));
-    } finally {
-      setIsBusy(false);
-    }
-  };
+  const { error, isBusy, onSubmit } = useSubmit(async (form) => {
+    setCodeEndsAt(
+      await startLogin(String(form.get("email")), String(form.get("password"))),
+    );
+    setStep("code");
+  });
 
   return (
-    <main className="dashboard flex min-h-screen items-center justify-center p-5">
-      <form
-        onSubmit={onSubmit}
-        className="w-full max-w-sm rounded-2xl border border-line bg-surface p-6"
-      >
-        <Logo className="h-7 w-auto" />
-        <h1 className="mt-5 font-display text-2xl font-bold">Log in</h1>
-        <p className="mt-1 text-sm text-muted">{note}</p>
-        <label
-          htmlFor="login-email"
-          className="mb-1 mt-4 block text-sm font-semibold"
-        >
-          Email
-        </label>
-        <input
-          id="login-email"
-          name="email"
-          type="email"
-          autoComplete="username"
-          required
-          className="field"
-        />
-        <label
-          htmlFor="login-password"
-          className="mb-1 mt-3 block text-sm font-semibold"
-        >
-          Password
-        </label>
-        <input
-          id="login-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          className="field"
-        />
-        <p role="alert" className="mt-2 min-h-5 text-sm text-danger">
-          {error}
-        </p>
-        <button
-          type="submit"
-          disabled={isBusy}
-          className="primary-action mt-2 w-full disabled:opacity-60"
-        >
-          {isBusy ? "Logging in…" : "Log in"}
-        </button>
-      </form>
-    </main>
+    <>
+      {step === "code" && (
+        <CodeForm endsAt={codeEndsAt} onLogin={onLogin} onBack={showPassword} />
+      )}
+      {step === "forgot" && <ForgotForm onBack={showPassword} />}
+      {/* Stays in place while hidden, so a new code needs no typing. */}
+      <div hidden={step !== "password"}>
+        <AuthCard title="Log in" note={note}>
+          <form onSubmit={onSubmit}>
+            <AuthField
+              id="login-email"
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="username"
+            />
+            <AuthField
+              id="login-password"
+              label="Password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+            />
+            <AuthSubmit error={error} isBusy={isBusy}>
+              Log in
+            </AuthSubmit>
+          </form>
+          <button
+            type="button"
+            className="mt-4 text-sm text-muted underline hover:text-fg"
+            onClick={() => setStep("forgot")}
+          >
+            Forgot password?
+          </button>
+        </AuthCard>
+      </div>
+    </>
   );
 }

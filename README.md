@@ -43,7 +43,7 @@ Measured on 3,174 unseen FakeAVCeleb v1.2 clips.
 
 ## Dashboard (`/add-info`)
 
-All content of the website is edited at `/add-info`, without touching the code. Only the admin can log in, and no page links to it.
+All content of the website is edited at `/add-info`, without touching the code. The "Admin panel" link in the footer opens it, and only the admin can log in.
 
 | Page | What can be changed |
 | --- | --- |
@@ -58,12 +58,13 @@ Entries can be added, edited, reordered and deleted. A deleted entry can be rest
 
 **How the login is protected**
 
-- The email and password are checked by the API, which stores only a hash of the password.
+- A login has two steps: the email and password, then a code that is sent to the email of the admin. The code works for one minute, once, and only in the browser that asked for it.
+- The API stores only a hash of the password. "Forgot password?" sends a link for a new one. The link works once, for 15 minutes.
+- The API checks every request of the dashboard. If it does not belong to the email of the admin, the session ends at once.
 - A login lasts one hour and can not be extended. The top bar shows the time left.
 - The access token works for one minute and is kept in memory only. It is renewed with a cookie that scripts can not read.
 - Closing the browser or logging out ends the session.
 - After five tries, a visitor has to wait 15 minutes. There is also a limit for all visitors together.
-- A login from a new browser sends an email to the admin.
 
 If the hour ends while something is being edited, the text is still there after the next login.
 

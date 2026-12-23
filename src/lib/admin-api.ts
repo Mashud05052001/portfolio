@@ -114,14 +114,32 @@ export const api = async <T>(
     return await send<T>(method, path, body);
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 401) throw error;
+    // The server did not accept who this is. Either the login cookie still
+    // proves it, or this ends the session at once.
     await renewToken();
     return send<T>(method, path, body);
   }
 };
 
+/** Sends a code by email and returns the time at which it stops working. */
+export const startLogin = async (email: string, password: string) => {
+  const { codeSecondsLeft } = await send<{ codeSecondsLeft: number }>(
+    "POST",
+    "auth/login",
+    { email, password },
+  );
+  return Date.now() + codeSecondsLeft * 1000;
+};
+
 /** Returns the time at which the session ends. */
-export const login = async (email: string, password: string) =>
-  startSession(await send<TSession>("POST", "auth/login", { email, password }));
+export const confirmLogin = async (code: string) =>
+  startSession(await send<TSession>("POST", "auth/login/confirm", { code }));
+
+export const requestReset = (email: string) =>
+  send("POST", "auth/forgot-password", { email });
+
+export const resetPassword = (token: string, password: string) =>
+  send("POST", "auth/reset-password", { token, password });
 
 /** Shows a saved change on the website at once. */
 export const publish = async (

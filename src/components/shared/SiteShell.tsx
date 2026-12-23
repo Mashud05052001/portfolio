@@ -1,8 +1,10 @@
+import { DASHBOARD_PATH } from "@/src/config/admin-forms";
 import {
   getContent,
   getResumeUrl,
   getVisibleSections,
 } from "@/src/lib/content";
+import Link from "next/link";
 import { ReactNode } from "react";
 import SignalWave from "../animation/SignalWave";
 import { Navbar } from "./Navbar";
@@ -30,9 +32,19 @@ export default async function SiteShell({ children }: { children: ReactNode }) {
         </main>
         <footer className="relative overflow-hidden border-t border-line">
           <SignalWave className="h-32 w-full" />
-          <p className="section-container pb-8 text-sm text-muted">
-            © {new Date().getFullYear()} {content.profile.name}
-          </p>
+          <div className="section-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-8 text-sm text-muted">
+            <p>
+              © {new Date().getFullYear()} {content.profile.name}
+            </p>
+            <Link
+              href={DASHBOARD_PATH}
+              prefetch={false}
+              rel="nofollow"
+              className="transition-colors hover:text-fg"
+            >
+              Admin panel
+            </Link>
+          </div>
         </footer>
       </div>
       <ScrollToTop />
